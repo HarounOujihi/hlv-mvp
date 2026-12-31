@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, Search, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Textarea } from "@/components/ui/input";
@@ -176,6 +176,7 @@ export function Timeline({ items, className }: { items: TimelineItem[]; classNam
 // ───────────── Localized text input (FR required, EN/AR optional) ─────────────
 export function LocalizedTextInput({ value, onChange, multiline, label, required }: { value: LocalizedText; onChange: (v: LocalizedText) => void; multiline?: boolean; label: ReactNode; required?: boolean }) {
   const uiLocale = useLocale();
+  const id = useId();
   const [tab, setTab] = useState<Locale>(uiLocale);
   const langs: { code: Locale; label: string }[] = [
     { code: "fr", label: "FR" },
@@ -187,10 +188,10 @@ export function LocalizedTextInput({ value, onChange, multiline, label, required
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-ink-700">
+        <label htmlFor={id} className="text-sm font-medium text-ink-700">
           {label}
           {required && <span className="ms-0.5 text-accent-600">*</span>}
-        </span>
+        </label>
         <div className="inline-flex rounded-lg bg-ink-100 p-0.5">
           {langs.map((l) => (
             <button
@@ -206,9 +207,9 @@ export function LocalizedTextInput({ value, onChange, multiline, label, required
         </div>
       </div>
       {multiline ? (
-        <Textarea dir={tab === "ar" ? "rtl" : "ltr"} lang={tab} value={current} onChange={(e) => set(e.target.value)} />
+        <Textarea id={id} dir={tab === "ar" ? "rtl" : "ltr"} lang={tab} value={current} onChange={(e) => set(e.target.value)} />
       ) : (
-        <Input dir={tab === "ar" ? "rtl" : "ltr"} lang={tab} value={current} onChange={(e) => set(e.target.value)} />
+        <Input id={id} dir={tab === "ar" ? "rtl" : "ltr"} lang={tab} value={current} onChange={(e) => set(e.target.value)} />
       )}
     </div>
   );

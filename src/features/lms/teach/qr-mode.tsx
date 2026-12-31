@@ -2,6 +2,7 @@
 
 import { Info, Users, X } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
+import { createPortal } from "react-dom";
 import { useTranslations } from "use-intl";
 import { Avatar } from "@/components/ui/primitives";
 import { useCollection } from "@/data/store";
@@ -10,7 +11,10 @@ import type { Attendance, SessionSlot } from "@/domain/types";
 import { qrWindow, useNow } from "@/lib/clock";
 import { useFmt } from "@/lib/i18n";
 
-/** Full-screen rotating QR + 6-char code with a live check-in counter (plans/06 §D2). */
+/**
+ * Full-screen rotating QR + 6-char code with a live check-in counter (plans/06 §D2).
+ * Portalled to <body>: inside the animated page its z-index would stay under the sticky app header.
+ */
 export function QrMode({ slot, marks, rosterSize, title, onClose }: { slot: SessionSlot; marks: Attendance[]; rosterSize: number; title: string; onClose: () => void }) {
   const t = useTranslations("lms.teach.qr");
   const f = useFmt();
@@ -25,7 +29,7 @@ export function QrMode({ slot, marks, rosterSize, title, onClose }: { slot: Sess
   const r = 20;
   const c = 2 * Math.PI * r;
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-hero text-white animate-fade-in" role="dialog" aria-modal aria-label={t("title")}>
       <div className="flex items-center justify-between gap-3 px-4 pb-2 pt-safe sm:px-8">
         <div className="min-w-0 pt-4">
@@ -93,6 +97,7 @@ export function QrMode({ slot, marks, rosterSize, title, onClose }: { slot: Sess
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
