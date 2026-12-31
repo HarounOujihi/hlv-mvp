@@ -131,6 +131,12 @@ export function buildEmployees(ctx: SeedCtx): void {
       last = rng.pick(LAST_NAMES);
     }
     usedNames.add(`${first} ${last}`);
+    // Named people (test accounts, plans/03) keep their own name. The draws above still run so
+    // the PRNG sequence, and with it the rest of the seed, stays unchanged.
+    if (p.first && p.last) {
+      first = p.first;
+      last = p.last;
+    }
     const siteLower = p.site.toLowerCase() as "hm" | "ss" | "nb";
     const id = `emp_${siteLower}_${pad(p.n)}`;
     const isNamed = p.first !== undefined;

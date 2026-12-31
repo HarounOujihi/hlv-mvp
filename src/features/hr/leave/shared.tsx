@@ -264,14 +264,17 @@ export function ApprovalTimeline({ request }: { request: LeaveRequest }) {
   const users = useCollection("users");
   const items: TimelineItem[] = [];
   if (request.submittedAt) items.push({ id: "submit", tone: "brand", title: t("leave.stepSubmitted"), meta: f.dateTime(request.submittedAt) });
+  const closed = request.status === "rejected" || request.status === "cancelled";
   for (const a of request.approvals) {
+    // A step never reached on a refused/cancelled request is not "pending" any more.
+    const skipped = closed && a.decision === "pending";
     items.push({
       id: `s${a.step}`,
-      tone: a.decision === "approved" ? "success" : a.decision === "rejected" ? "danger" : request.status === "rejected" || request.status === "cancelled" ? "neutral" : "warning",
+      tone: a.decision === "approved" ? "success" : a.decision === "rejected" ? "danger" : skipped ? "neutral" : "warning",
       title: (
         <span className="flex flex-wrap items-center gap-1.5">
           {t("leave.stepRole", { step: a.step, role: te("role", a.role) })}
-          <StatusBadge group="approvalDecision" value={a.decision} />
+          {!skipped && <StatusBadge group="approvalDecision" value={a.decision} />}
         </span>
       ),
       meta: a.actorId ? `${users[a.actorId]?.fullName ?? "—"}${a.at ? ` · ${f.dateTime(a.at)}` : ""}` : undefined,

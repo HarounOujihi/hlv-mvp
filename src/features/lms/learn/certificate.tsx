@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "use-intl";
 import { ForbiddenState, NotFoundState, PageHeader } from "@/components/common/page";
 import { StatusBadge } from "@/components/common/status";
 import { Button } from "@/components/ui/button";
+import { Logo } from "@/components/layout/logo";
 import { Segmented } from "@/components/ui/primitives";
 import { useUser } from "@/data/auth";
 import { useDB } from "@/data/store";
@@ -129,11 +130,13 @@ function CertificateDocument({ cert, lang }: { cert: Certificate; lang: DocLang 
   if (!data) return <NotFoundState />;
   return (
     <div className="@container relative aspect-[210/297] w-full bg-white text-ink-900">
-      {/* Frame */}
+      {/* Decoration clipped inside the frame, then the frame on top */}
+      <div className="absolute inset-[3cqw] overflow-hidden rounded-[1.5cqw]">
+        <div className="absolute -end-[12cqw] -top-[12cqw] size-[32cqw] rounded-full bg-brand-50" />
+        <div className="absolute -bottom-[14cqw] -start-[14cqw] size-[36cqw] rounded-full bg-accent-50" />
+      </div>
       <div className="absolute inset-[3cqw] rounded-[1.5cqw] border-[0.5cqw] border-double border-brand-700" />
       <div className="absolute inset-[4.2cqw] rounded-[1cqw] border-[0.15cqw] border-accent-300" />
-      <div className="absolute -end-[10cqw] -top-[10cqw] size-[35cqw] rounded-full bg-brand-50" />
-      <div className="absolute -bottom-[12cqw] -start-[12cqw] size-[38cqw] rounded-full bg-accent-50" />
       {cert.status === "revoked" && (
         <div className="absolute inset-0 z-20 flex items-center justify-center">
           <span className="-rotate-[30deg] rounded-[1cqw] border-[0.6cqw] border-rose-500/70 px-[3cqw] text-[9cqw] font-black uppercase tracking-widest text-rose-500/60">
@@ -154,7 +157,7 @@ function CertificateDocument({ cert, lang }: { cert: Certificate; lang: DocLang 
         ) : (
           <>
             <Header lang={lang} data={data} />
-            <div className="flex flex-1 flex-col justify-center">
+            <div className="mt-[8cqw] flex flex-1 flex-col">
               <Body lang={lang} data={data} cert={cert} />
             </div>
             <Footer lang={lang} data={data} cert={cert} />
@@ -175,7 +178,7 @@ function Header({ lang, data, compact }: { lang: Locale; data: DocData; compact?
   return (
     <div className="flex flex-col items-center text-center" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
       <div className="flex items-center gap-[1.5cqw]">
-        <span className="flex size-[7cqw] items-center justify-center rounded-[1.6cqw] bg-accent-500 text-[3.6cqw] font-black text-white">H</span>
+        <Logo className="size-[7cqw]" />
         <span className="text-[4cqw] font-bold tracking-wide text-brand-800" dir="ltr">
           HLV
         </span>
@@ -203,7 +206,6 @@ function Body({ lang, data, cert, compact }: { lang: Locale; data: DocData; cert
   const body = data.body ? fillTemplate(pick(data.body, lang), values) : "";
   return (
     <div className="flex flex-col items-center gap-[2.5cqw] text-center" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
-      <div className={cn("text-ink-500", compact ? "text-[1.8cqw]" : "text-[2.2cqw]")}>{tDoc("certifies")}</div>
       <div className={cn("font-serif font-bold text-ink-900", compact ? "text-[3.6cqw]" : "text-[5cqw]")}>{data.learner}</div>
       <p className={cn("leading-relaxed text-ink-700", compact ? "text-[1.9cqw]" : "text-[2.5cqw]")}>{body}</p>
       <div className={cn("rounded-full bg-brand-50 px-[2.5cqw] py-[0.8cqw] font-semibold text-brand-800", compact ? "text-[1.8cqw]" : "text-[2.2cqw]")}>

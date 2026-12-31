@@ -202,7 +202,7 @@ export function ExecutiveDashboard() {
         </div>
       </Section>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Site comparison */}
         <Card className="lg:col-span-2">
           <CardHeader>
@@ -328,7 +328,7 @@ export function ExecutiveDashboard() {
 
       {/* Trends */}
       <Section title={t("trends.title")} description={t("trends.hint")}>
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {data.trends.map((tr) => (
             <Card key={tr.key}>
               <CardHeader>
@@ -349,7 +349,7 @@ export function ExecutiveDashboard() {
         </div>
       </Section>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* Alerts */}
         <Section title={t("alerts.title")} description={t("alerts.hint")} className="lg:col-span-2">
           <div className="flex flex-col gap-2.5">

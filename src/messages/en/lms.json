@@ -369,7 +369,6 @@
   "certDoc": {
     "fr": {
       "orgTagline": "Hôtellerie · Formation · Événementiel",
-      "certifies": "Nous attestons que",
       "dates": "{from} au {to}",
       "hours": "{n} heures",
       "issued": "Fait à {city}, le {date}",
@@ -382,7 +381,6 @@
     },
     "en": {
       "orgTagline": "Hospitality · Training · Events",
-      "certifies": "This is to certify that",
       "dates": "from {from} to {to}",
       "hours": "{n} hours",
       "issued": "Issued in {city} on {date}",
@@ -395,7 +393,6 @@
     },
     "ar": {
       "orgTagline": "الفندقة · التكوين · التظاهرات",
-      "certifies": "نشهد بأنّ",
       "dates": "من {from} إلى {to}",
       "hours": "{n} ساعة",
       "issued": "حُرِّر بـ{city} في {date}",

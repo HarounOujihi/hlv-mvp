@@ -160,7 +160,7 @@ export function TrainingDashboard() {
         <KpiCard label={t("kpi.conflicts")} value={errors + warnings} deltaLabel={t("dashboard.conflictsSplit", { e: errors, w: warnings })} icon={<ShieldAlert />} tone={errors ? "accent" : "brand"} href="/training/conflicts/" />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
