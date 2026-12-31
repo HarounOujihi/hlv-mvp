@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>HLV — Présentation du MVP</title>
+<meta name="description" content="HLV × ITgate — plateforme multi-sites, RH, formation et LMS : scénarios et parcours de démonstration." />
+<link rel="icon" href="/icon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --brand-50:#eefbfa; --brand-100:#d3f4f1; --brand-200:#a8e8e3; --brand-300:#6fd3cd; --brand-400:#36b6b1; --brand-500:#189997; --brand-600:#0f7b7b; --brand-700:#106264; --brand-800:#124f51; --brand-900:#133f42; --brand-950:#062628;
+    --accent-300:#fda181; --accent-400:#f8794f; --accent-500:#ef5b2e; --accent-600:#d8431b;
+    --sand:#f5f3ee; --ink-900:#1a1f26; --ink-700:#3f4652; --ink-500:#6c7684; --ink-300:#c3c9d1; --ink-100:#eceef1;
+    --violet:#7c3aed; --sky:#0284c7; --emerald:#059669; --amber:#d97706; --rose:#e11d48;
+    --ease: cubic-bezier(.2,.8,.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #04191a; overflow: hidden; font-family: Inter, "Noto Sans Arabic", system-ui, sans-serif; color: var(--ink-900); -webkit-font-smoothing: antialiased; }
+  img { display: block; }
+  [lang="ar"], .ar { font-family: "Noto Sans Arabic", Inter, sans-serif; }
+
+  /* ───────── Stage: 1920×1080 scaled to the viewport ───────── */
+  #viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #stage { position: relative; width: 1920px; height: 1080px; flex: none; transform-origin: center center; }
+  .slide { position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .6s var(--ease), transform .8s var(--ease), visibility 0s linear .6s; transform: scale(1.02); border-radius: 0; }
+  .slide.active { opacity: 1; visibility: visible; transform: none; transition: opacity .6s var(--ease), transform .8s var(--ease), visibility 0s; z-index: 2; }
+  .slide.past { transform: scale(.98); }
+
+  /* Backgrounds */
+  .bg-light { background: radial-gradient(1200px 700px at 105% -10%, rgba(54,182,177,.20), transparent 60%), radial-gradient(900px 600px at -10% 110%, rgba(248,121,79,.14), transparent 60%), var(--sand); }
+  .bg-dark { color: #fff; background: radial-gradient(1300px 700px at 0% -20%, rgba(54,182,177,.45), transparent 60%), radial-gradient(1000px 600px at 110% 10%, rgba(248,121,79,.30), transparent 60%), linear-gradient(135deg, var(--brand-800), var(--brand-950)); }
+  .grid-overlay { position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at 30% 20%, #000, transparent 70%); pointer-events: none; }
+  .bg-light .grid-overlay { background-image: linear-gradient(to right, rgba(15,123,123,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,123,123,.06) 1px, transparent 1px); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; animation: drift 18s ease-in-out infinite alternate; pointer-events: none; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(60px,-40px) scale(1.15); } }
+
+  /* Layout primitives */
+  .pad { position: absolute; inset: 0; padding: 86px 110px; display: flex; flex-direction: column; }
+  .row { display: flex; gap: 48px; }
+  .col { display: flex; flex-direction: column; }
+  .grow { flex: 1; min-height: 0; }
+  .center { align-items: center; justify-content: center; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--brand-600); }
+  .bg-dark .eyebrow { color: var(--brand-300); }
+  .eyebrow .num { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-500); color: #fff; letter-spacing: 0; font-size: 20px; box-shadow: 0 10px 24px -8px rgba(239,91,46,.7); }
+  h1 { font-size: 92px; line-height: 1.02; font-weight: 800; letter-spacing: -.035em; }
+  h2 { font-size: 64px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; margin-top: 14px; }
+  h3 { font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+  p.lead { font-size: 28px; line-height: 1.45; color: var(--ink-500); margin-top: 18px; max-width: 900px; }
+  .bg-dark p.lead { color: rgba(255,255,255,.75); }
+  .hl { background: linear-gradient(120deg, transparent 0 2%, rgba(248,121,79,.28) 2% 98%, transparent 98%); padding: 0 .12em; border-radius: .2em; }
+  .grad { background: linear-gradient(90deg, var(--brand-300), #fff 45%, var(--accent-300)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* Cards & chips */
+  .card { background: #fff; border-radius: 28px; box-shadow: 0 1px 2px rgba(16,24,40,.05), 0 20px 50px -24px rgba(16,24,40,.25); border: 1px solid rgba(16,24,40,.06); padding: 30px 32px; }
+  .glass { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); backdrop-filter: blur(12px); border-radius: 28px; padding: 28px 30px; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 999px; font-size: 22px; font-weight: 600; background: #fff; color: var(--ink-700); border: 1px solid var(--ink-100); box-shadow: 0 6px 18px -12px rgba(16,24,40,.35); }
+  .chip .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .icon { width: 64px; height: 64px; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #fff; flex: none; box-shadow: 0 14px 30px -14px currentColor; }
+  .icon svg { width: 32px; height: 32px; }
+  .g-brand { background: linear-gradient(135deg, var(--brand-400), var(--brand-700)); color: var(--brand-600); }
+  .g-accent { background: linear-gradient(135deg, var(--accent-300), var(--accent-600)); color: var(--accent-500); }
+  .g-violet { background: linear-gradient(135deg, #a78bfa, #6d28d9); color: var(--violet); }
+  .g-sky { background: linear-gradient(135deg, #38bdf8, #0369a1); color: var(--sky); }
+  .g-emerald { background: linear-gradient(135deg, #34d399, #047857); color: var(--emerald); }
+  .g-amber { background: linear-gradient(135deg, #fbbf24, #b45309); color: var(--amber); }
+  .icon > svg { color: #fff; }
+
+  /* ───────── Device frames ───────── */
+  .phone { position: relative; width: var(--w, 330px); aspect-ratio: 390 / 844; border-radius: calc(var(--w, 330px) * .16); padding: calc(var(--w, 330px) * .035); background: linear-gradient(145deg, #2b3138, #0b0e12 60%, #23282e); box-shadow: 0 0 0 2px #3a4047 inset, 0 50px 90px -30px rgba(6,38,40,.55), 0 20px 40px -20px rgba(0,0,0,.45); flex: none; }
+  .phone::after { content: ""; position: absolute; top: calc(var(--w, 330px) * .055); left: 50%; transform: translateX(-50%); width: 30%; height: calc(var(--w, 330px) * .07); background: #050607; border-radius: 999px; z-index: 2; }
+  .phone .screen { position: relative; width: 100%; height: 100%; border-radius: calc(var(--w, 330px) * .13); overflow: hidden; background: #fff; }
+  .phone .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .phone .glare, .browser .glare { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.22), transparent 38%); pointer-events: none; border-radius: inherit; }
+  .browser { position: relative; width: var(--w, 1000px); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(16,24,40,.08), 0 60px 110px -40px rgba(6,38,40,.55), 0 24px 40px -24px rgba(0,0,0,.3); flex: none; }
+  .browser .bar { height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 18px; background: linear-gradient(#f7f8f9, #eef0f2); border-bottom: 1px solid #e3e6ea; }
+  .browser .bar i { width: 13px; height: 13px; border-radius: 50%; display: block; }
+  .browser .bar i:nth-child(1) { background: #ff5f57; } .browser .bar i:nth-child(2) { background: #febc2e; } .browser .bar i:nth-child(3) { background: #28c840; }
+  .browser .url { margin-left: 18px; flex: 1; max-width: 520px; height: 28px; border-radius: 999px; background: #fff; border: 1px solid #e3e6ea; font-size: 15px; color: var(--ink-500); display: flex; align-items: center; padding: 0 14px; gap: 8px; }
+  .browser .url::before { content: "🔒"; font-size: 12px; filter: grayscale(1) opacity(.6); }
+  .browser img { width: 100%; aspect-ratio: 1440 / 900; object-fit: cover; object-position: top; }
+  .tilt-l { transform: perspective(2200px) rotateY(16deg) rotateX(4deg); }
+  .tilt-r { transform: perspective(2200px) rotateY(-16deg) rotateX(4deg); }
+  .tilt-soft-l { transform: perspective(2200px) rotateY(7deg) rotateX(3deg); }
+  .tilt-soft-r { transform: perspective(2200px) rotateY(-7deg) rotateX(3deg); }
+  .float { animation: float 7s ease-in-out infinite; }
+  .float.delay { animation-delay: -3.5s; }
+  @keyframes float { 0%,100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+  .halo { position: absolute; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(circle, rgba(54,182,177,.45), transparent 65%); filter: blur(20px); pointer-events: none; }
+
+  /* Numbered steps & callouts */
+  .steps { display: flex; flex-direction: column; gap: 22px; counter-reset: s; }
+  .step { display: flex; gap: 20px; align-items: flex-start; }
+  .step .n { counter-increment: s; flex: none; width: 48px; height: 48px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; color: #fff; background: linear-gradient(135deg, var(--brand-400), var(--brand-700)); box-shadow: 0 10px 22px -10px rgba(15,123,123,.8); }
+  .step .n::before { content: counter(s); }
+  .step.warn .n { background: linear-gradient(135deg, var(--accent-300), var(--accent-600)); box-shadow: 0 10px 22px -10px rgba(239,91,46,.8); }
+  .step b { display: block; font-size: 26px; font-weight: 700; }
+  .step span { display: block; font-size: 21px; line-height: 1.45; color: var(--ink-500); margin-top: 4px; }
+  .bg-dark .step span { color: rgba(255,255,255,.7); }
+  .tag { position: absolute; z-index: 5; display: inline-flex; align-items: center; gap: 10px; background: #fff; border-radius: 16px; padding: 12px 18px; font-size: 19px; font-weight: 600; color: var(--ink-900); box-shadow: 0 20px 40px -18px rgba(6,38,40,.45); border: 1px solid rgba(16,24,40,.06); white-space: nowrap; }
+  .tag .pin { width: 30px; height: 30px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; font-weight: 800; background: var(--accent-500); }
+  .tag.ok .pin { background: var(--emerald); } .tag.info .pin { background: var(--sky); } .tag.brand .pin { background: var(--brand-600); }
+  .caption { margin-top: 14px; font-size: 18px; font-weight: 600; color: var(--ink-500); text-align: center; }
+  .bg-dark .caption { color: rgba(255,255,255,.65); }
+
+  /* Workflow diagrams */
+  .lanes { position: relative; display: grid; grid-template-columns: 240px 1fr; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px -40px rgba(6,38,40,.45); border: 1px solid rgba(16,24,40,.06); }
+  .lane-h { display: flex; align-items: center; gap: 14px; padding: 0 24px; height: 150px; font-size: 22px; font-weight: 700; border-bottom: 1px solid var(--ink-100); background: #fafbfb; }
+  .lane-h:nth-last-child(2) { border-bottom: 0; }
+  .lane-h .av { width: 46px; height: 46px; border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; }
+  .lane-h small { display: block; font-size: 16px; color: var(--ink-500); font-weight: 500; }
+  .lane-body { position: relative; grid-row: 1 / span 4; grid-column: 2; }
+  .lane-body .line { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--ink-100); }
+  .node { position: absolute; translate: -50% -50%; display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-radius: 18px; background: #fff; font-size: 20px; font-weight: 700; color: var(--ink-900); border: 2px solid var(--brand-200); box-shadow: 0 16px 30px -18px rgba(6,38,40,.5); white-space: nowrap; }
+  .node small { display: block; font-size: 15px; font-weight: 500; color: var(--ink-500); }
+  .node.decision { border-color: var(--accent-300); background: #fff7f3; }
+  .node.ok { border-color: #6ee7b7; background: #ecfdf5; }
+  .node.ko { border-color: #fda4af; background: #fff1f2; }
+  .node.sys { border-color: #c4b5fd; background: #f5f3ff; }
+  .node .ic { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; }
+  svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  svg.wires path { fill: none; stroke: var(--brand-400); stroke-width: 3; stroke-linecap: round; }
+  svg.wires path.flow { stroke-dasharray: 10 12; animation: dash 1.2s linear infinite; }
+  svg.wires path.ko { stroke: #fb7185; } svg.wires path.sys { stroke: #a78bfa; }
+  svg.wires text { font: 600 17px Inter, sans-serif; fill: var(--ink-500); }
+  @keyframes dash { to { stroke-dashoffset: -44; } }
+
+  .pipeline { display: flex; align-items: stretch; gap: 0; }
+  .pstep { position: relative; flex: 1; padding: 30px 22px 26px; border-radius: 26px; background: #fff; border: 1px solid rgba(16,24,40,.06); box-shadow: 0 20px 44px -30px rgba(6,38,40,.5); text-align: center; }
+  .pstep + .pstep { margin-left: 46px; }
+  .pstep + .pstep::before { content: ""; position: absolute; left: -46px; top: 50%; width: 46px; height: 4px; background: repeating-linear-gradient(90deg, var(--brand-400) 0 10px, transparent 10px 18px); animation: march 1s linear infinite; background-size: 18px 4px; }
+  @keyframes march { to { background-position: 18px 0; } }
+  .pstep .icon { margin: 0 auto 16px; }
+  .pstep b { display: block; font-size: 23px; }
+  .pstep span { display: block; margin-top: 8px; font-size: 17px; line-height: 1.4; color: var(--ink-500); }
+  .pstep .who { display: inline-block; margin-top: 14px; padding: 5px 12px; border-radius: 999px; font-size: 15px; font-weight: 700; background: var(--brand-50); color: var(--brand-700); }
+
+  .stat { padding: 28px 30px; }
+  .stat b { display: block; font-size: 64px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .stat span { display: block; margin-top: 10px; font-size: 20px; color: var(--ink-500); }
+  .bg-dark .stat span { color: rgba(255,255,255,.7); }
+
+  table.acc { width: 100%; border-collapse: separate; border-spacing: 0 10px; font-size: 21px; }
+  table.acc td { background: rgba(255,255,255,.08); padding: 14px 18px; }
+  table.acc td:first-child { border-radius: 14px 0 0 14px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 19px; color: #fff; }
+  table.acc td:last-child { border-radius: 0 14px 14px 0; color: rgba(255,255,255,.72); }
+  .qr { width: 210px; height: 210px; padding: 14px; background: #fff; border-radius: 24px; box-shadow: 0 20px 40px -20px rgba(0,0,0,.5); }
+  .link-pill { display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-size: 24px; font-weight: 600; color: #fff; text-decoration: none; }
+  .link-pill b { color: var(--accent-300); }
+
+  /* ───────── Entrance animations (played when a slide becomes active) ───────── */
+  [data-a] { opacity: 0; transition: none; }
+  .slide.active [data-a] { animation: var(--anim) .9s var(--ease) both; animation-delay: calc(var(--d, 0) * 1ms); }
+  [data-a="up"] { --anim: a-up; } [data-a="down"] { --anim: a-down; } [data-a="left"] { --anim: a-left; } [data-a="right"] { --anim: a-right; }
+  [data-a="zoom"] { --anim: a-zoom; } [data-a="fade"] { --anim: a-fade; } [data-a="pop"] { --anim: a-pop; } [data-a="rise"] { --anim: a-rise; }
+  @keyframes a-up { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+  @keyframes a-down { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: none; } }
+  @keyframes a-left { from { opacity: 0; transform: translateX(80px); } to { opacity: 1; transform: none; } }
+  @keyframes a-right { from { opacity: 0; transform: translateX(-80px); } to { opacity: 1; transform: none; } }
+  @keyframes a-zoom { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+  @keyframes a-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes a-pop { 0% { opacity: 0; transform: scale(.6); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: none; } }
+  @keyframes a-rise { from { opacity: 0; transform: translateY(120px) rotateX(18deg); } to { opacity: 1; transform: none; } }
+  /* Device tilts live on an inner wrapper so entrance transforms don't fight them */
+  .dev { display: inline-block; }
+
+  /* ───────── Chrome: progress, counter, nav ───────── */
+  #progress { position: fixed; left: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--brand-400), var(--accent-400)); z-index: 20; transition: width .5s var(--ease); }
+  #hud { position: fixed; right: 22px; bottom: 18px; z-index: 20; display: flex; gap: 10px; align-items: center; font: 600 14px Inter, sans-serif; color: rgba(255,255,255,.75); }
+  #hud button, #hud a { height: 38px; min-width: 38px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); background: rgba(6,38,40,.55); color: #fff; backdrop-filter: blur(10px); font: inherit; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  #hud button:hover, #hud a:hover { background: rgba(15,123,123,.8); }
+  #hint { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20; font: 500 14px Inter, sans-serif; color: rgba(255,255,255,.6); transition: opacity 1s; pointer-events: none; }
+  .footer { position: absolute; left: 110px; right: 110px; bottom: 38px; display: flex; justify-content: space-between; font-size: 17px; font-weight: 600; color: var(--ink-300); }
+  .bg-dark .footer { color: rgba(255,255,255,.4); }
+
+  /* ───────── Print / PDF: every slide is one 1920×1080 page, final animation state ───────── */
+  @page { size: 1920px 1080px; margin: 0; }
+  html.print, html.print body { overflow: visible; background: #fff; height: auto; }
+  body.print #viewport { position: static; display: block; }
+  body.print #stage { transform: none !important; width: 1920px; height: auto; }
+  body.print .slide { position: relative; opacity: 1; visibility: visible; transform: none; width: 1920px; height: 1080px; page-break-after: always; break-after: page; }
+  body.print [data-a] { opacity: 1; animation: none !important; }
+  body.print .float, body.print .blob, body.print svg.wires path.flow, body.print .pstep::before { animation: none !important; }
+  body.print #progress, body.print #hud, body.print #hint { display: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol>
+    <symbol id="i-mega" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-palm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35z"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  </defs>
+</svg>
+
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1 ─ Cover -->
+<section class="slide bg-dark" data-title="Couverture">
+  <div class="grid-overlay"></div>
+  <div class="blob" style="width:520px;height:520px;left:-120px;top:-160px;background:#36b6b1"></div>
+  <div class="blob" style="width:420px;height:420px;right:220px;bottom:-200px;background:#f8794f;animation-delay:-6s"></div>
+  <div class="pad" style="padding-right:0">
+    <div class="row grow" style="align-items:center">
+      <div class="col" style="width:820px;flex:none">
+        <div data-a="down" style="display:flex;align-items:center;gap:18px">
+          <img src="/icon.svg" alt="" width="72" height="72" style="border-radius:20px;box-shadow:0 20px 40px -18px #000" />
+          <span class="eyebrow" style="color:#fff">HLV × ITgate Group</span>
+        </div>
+        <h1 data-a="up" style="--d:120;margin-top:44px">Une seule plateforme pour <span class="grad">piloter vos sites, vos équipes et vos formations.</span></h1>
+        <p class="lead" data-a="up" style="--d:260">MVP interactif — RH, congés, paie, formation &amp; LMS, pilotage et communication. Sur ordinateur, tablette et téléphone, en français, anglais et arabe.</p>
+        <div data-a="up" style="--d:420;display:flex;gap:16px;margin-top:40px;flex-wrap:wrap">
+          <a class="link-pill" href="https://hlv-mvp.vercel.app/login/">▶ <b>hlv-mvp.vercel.app</b></a>
+          <span class="link-pill" style="font-weight:500">Décembre 2026 · Version de démonstration</span>
+        </div>
+      </div>
+      <div class="grow" style="position:relative;height:100%">
+        <div class="halo" style="left:120px;top:60px"></div>
+        <div data-a="left" style="--d:300;position:absolute;left:40px;top:170px">
+          <div class="dev tilt-r float"><div class="browser" style="--w:1000px"><div class="bar"><i></i><i></i><i></i><div class="url">hlv-mvp.vercel.app/dashboard/executive</div></div><img src="/deck/shots/exec-d.jpg" alt="Tableau de bord direction" /><div class="glare"></div></div></div>
+        </div>
+        <div data-a="rise" style="--d:650;position:absolute;left:-40px;top:420px">
+          <div class="dev float delay"><div class="phone" style="--w:290px"><div class="screen"><img src="/deck/shots/learn-home-ar-m.jpg" alt="Espace apprenant en arabe" /><div class="glare"></div></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 ─ Why -->
+<section class="slide bg-light" data-title="Le besoin">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down">Le besoin</span>
+    <h2 data-a="up" style="--d:100">Des informations dispersées <span class="hl">→</span> un environnement unifié</h2>
+    <div class="row grow" style="margin-top:60px;align-items:stretch">
+      <div class="card col" data-a="right" style="--d:250;flex:1;background:#fff7f3;border-color:#ffd9cb">
+        <h3 style="color:var(--accent-600)">Aujourd'hui</h3>
+        <div class="steps" style="margin-top:26px">
+          <div class="step warn"><div class="n"></div><div><b>Doubles saisies</b><span>Pointage, congés et paie traités dans des fichiers séparés.</span></div></div>
+          <div class="step warn"><div class="n"></div><div><b>Pas de vue consolidée</b><span>La direction reconstitue les chiffres site par site.</span></div></div>
+          <div class="step warn"><div class="n"></div><div><b>Traçabilité faible</b><span>Validations par e-mail ou papier, sans historique.</span></div></div>
+        </div>
+      </div>
+      <div class="col" data-a="zoom" style="--d:450;justify-content:center;font-size:72px;color:var(--brand-500)">→</div>
+      <div class="card col" data-a="left" style="--d:550;flex:1.3">
+        <h3 style="color:var(--brand-700)">Avec la plateforme HLV</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px">
+          <div class="step"><div class="n"></div><div><b>O1 · Zéro double saisie</b><span>Une donnée saisie une fois, réutilisée partout.</span></div></div>
+          <div class="step"><div class="n"></div><div><b>O2 · Décisions tracées</b><span>Chaque validation est horodatée et historisée.</span></div></div>
+          <div class="step"><div class="n"></div><div><b>O3 · Vue site &amp; groupe</b><span>Chaque responsable pilote son site, la direction voit tout.</span></div></div>
+          <div class="step"><div class="n"></div><div><b>O4 · Socle évolutif</b><span>Ajouter un site sans redévelopper.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>HLV — Présentation du MVP</span><span>Cahier des charges V0.0</span></div>
+</section>
+
+<!-- 3 ─ Modules -->
+<section class="slide bg-dark" data-title="Le MVP">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down">Ce que contient le MVP</span>
+    <h2 data-a="up" style="--d:100">6 modules, <span class="grad">un seul socle</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:54px">
+      <div class="glass" data-a="up" style="--d:200"><div class="icon g-brand"><svg><use href="#i-building"/></svg></div><h3 style="margin-top:20px">Organisation multi-sites</h3><p class="lead" style="font-size:21px;margin-top:10px">Sites, services, salles, comptes, rôles et paramètres — global ou par site.</p></div>
+      <div class="glass" data-a="up" style="--d:300"><div class="icon g-emerald"><svg><use href="#i-palm"/></svg></div><h3 style="margin-top:20px">RH, congés &amp; paie</h3><p class="lead" style="font-size:21px;margin-top:10px">Dossiers, pointage, anomalies, circuits de congés, variables de paie mensuelles.</p></div>
+      <div class="glass" data-a="up" style="--d:400"><div class="icon g-violet"><svg><use href="#i-cap"/></svg></div><h3 style="margin-top:20px">Formation &amp; LMS</h3><p class="lead" style="font-size:21px;margin-top:10px">Catalogue, sessions, planning sans conflit, présence QR, cours, quiz, attestations.</p></div>
+      <div class="glass" data-a="up" style="--d:500"><div class="icon g-sky"><svg><use href="#i-chart"/></svg></div><h3 style="margin-top:20px">Pilotage &amp; assistant</h3><p class="lead" style="font-size:21px;margin-top:10px">20 indicateurs consolidés, rapports, exports, assistant d'analyse sourcé.</p></div>
+      <div class="glass" data-a="up" style="--d:600"><div class="icon g-accent"><svg><use href="#i-mega"/></svg></div><h3 style="margin-top:20px">Communication</h3><p class="lead" style="font-size:21px;margin-top:10px">Fil d'actualité ciblé, accusés de lecture, notifications en temps réel.</p></div>
+      <div class="glass" data-a="up" style="--d:700"><div class="icon g-amber"><svg><use href="#i-shield"/></svg></div><h3 style="margin-top:20px">Accès &amp; traçabilité</h3><p class="lead" style="font-size:21px;margin-top:10px">10 rôles × périmètre de site, refus audités, journal complet, sauvegarde.</p></div>
+    </div>
+    <div class="row" style="margin-top:42px;gap:22px;--d:800" data-a="fade">
+      <div class="glass stat" style="flex:1;padding:22px 28px"><b>3</b><span>sites (dont 1 inactif)</span></div>
+      <div class="glass stat" style="flex:1;padding:22px 28px"><b>17</b><span>comptes de test</span></div>
+      <div class="glass stat" style="flex:1;padding:22px 28px"><b>42</b><span>sessions de formation</span></div>
+      <div class="glass stat" style="flex:1;padding:22px 28px"><b>81</b><span>écrans</span></div>
+      <div class="glass stat" style="flex:1;padding:22px 28px"><b>3</b><span>langues · FR EN AR</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ─ Roles & access -->
+<section class="slide bg-light" data-title="Rôles et accès">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <div class="row grow">
+      <div class="col" style="width:640px;flex:none">
+        <span class="eyebrow" data-a="down">Accès par rôle</span>
+        <h2 data-a="up" style="--d:100">Chacun voit <span class="hl">son périmètre</span>, rien de plus.</h2>
+        <p class="lead" data-a="up" style="--d:200">Le rôle définit les actions, le site définit les données. Le responsable de Hammamet ne voit jamais Sousse — et chaque tentative est journalisée.</p>
+        <div data-a="up" style="--d:320;display:flex;flex-wrap:wrap;gap:12px;margin-top:34px">
+          <span class="chip"><span class="dot" style="background:#0f7b7b"></span>Direction</span>
+          <span class="chip"><span class="dot" style="background:#7c3aed"></span>Admin groupe</span>
+          <span class="chip"><span class="dot" style="background:#0284c7"></span>Resp. de site</span>
+          <span class="chip"><span class="dot" style="background:#059669"></span>RH</span>
+          <span class="chip"><span class="dot" style="background:#d97706"></span>Formation</span>
+          <span class="chip"><span class="dot" style="background:#e11d48"></span>Finance</span>
+          <span class="chip"><span class="dot" style="background:#ef5b2e"></span>Formateur</span>
+          <span class="chip"><span class="dot" style="background:#475569"></span>Collaborateur</span>
+          <span class="chip"><span class="dot" style="background:#db2777"></span>Apprenant</span>
+          <span class="chip"><span class="dot" style="background:#0369a1"></span>Contact entreprise</span>
+        </div>
+      </div>
+      <div class="grow" style="position:relative">
+        <div data-a="left" style="--d:300;position:absolute;right:0;top:20px"><div class="dev tilt-soft-r"><div class="browser" style="--w:860px"><div class="bar"><i></i><i></i><i></i><div class="url">/settings/access</div></div><img src="/deck/shots/matrix-d.jpg" alt="Matrice des accès" /></div></div></div>
+        <div data-a="rise" style="--d:600;position:absolute;left:30px;top:330px"><div class="dev float"><div class="phone" style="--w:270px"><div class="screen"><img src="/deck/shots/access-m.jpg" alt="Mes accès" /><div class="glare"></div></div></div></div></div>
+        <div data-a="rise" style="--d:800;position:absolute;left:340px;top:400px"><div class="dev float delay"><div class="phone" style="--w:270px"><div class="screen"><img src="/deck/shots/forbidden-m.jpg" alt="Accès refusé" /><div class="glare"></div></div></div></div></div>
+        <div class="tag" data-a="pop" style="--d:1100;left:600px;top:720px"><span class="pin">!</span>Lien vers Sousse → accès refusé + journalisé</div>
+        <div class="tag ok" data-a="pop" style="--d:1250;left:-10px;top:250px"><span class="pin">✓</span>« Mes accès » : rôles et sections autorisées</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 ─ Leave workflow -->
+<section class="slide bg-light" data-title="Scénario congé — circuit">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down"><span class="num">1</span>Scénario · Demande de congé</span>
+    <h2 data-a="up" style="--d:100">Le circuit de validation, <span class="hl">de la demande à la paie</span></h2>
+    <div class="lanes" data-a="zoom" style="--d:250;margin-top:40px;height:600px">
+      <div class="lane-h"><span class="av" style="background:#475569">IK</span><div>Collaborateur<small>Ines · Sousse</small></div></div>
+      <div class="lane-h"><span class="av" style="background:#0284c7">AG</span><div>Responsable de site<small>Amira · Sousse</small></div></div>
+      <div class="lane-h"><span class="av" style="background:#059669">NM</span><div>Ressources humaines<small>Nadia · groupe</small></div></div>
+      <div class="lane-h"><span class="av" style="background:#7c3aed">⚙</span><div>Système<small>Paie &amp; notifications</small></div></div>
+      <div class="lane-body" style="height:600px">
+        <div class="line" style="top:150px"></div><div class="line" style="top:300px"></div><div class="line" style="top:450px"></div>
+        <!-- 1460×600 px: same coordinates as the node positions below -->
+        <svg class="wires" viewBox="0 0 1460 600" width="1460" height="600">
+          <path class="flow" d="M272 75 C 370 75, 360 225, 436 225" />
+          <path class="flow" d="M604 225 C 700 225, 690 375, 776 375" />
+          <path class="flow ko" d="M520 190 C 520 110, 620 75, 768 75" />
+          <path class="flow ko" d="M860 340 L 860 112" />
+          <path class="flow" d="M944 375 L 1100 375" />
+          <path class="flow sys" d="M1220 410 L 1220 488" />
+          <path class="flow sys" d="M520 260 L 520 488" />
+          <path class="flow sys" d="M860 410 C 860 490, 720 525, 640 525" />
+          <text x="560" y="118">refus + motif</text>
+          <text x="874" y="236">refus + motif</text>
+          <text x="690" y="292">validé</text>
+          <text x="975" y="360">approuvé</text>
+        </svg>
+        <div class="node" data-a="pop" style="--d:500;left:170px;top:75px"><span class="ic" style="background:#475569">✎</span><div>Demande<small>dates, type, motif</small></div></div>
+        <div class="node decision" data-a="pop" style="--d:750;left:520px;top:225px"><span class="ic" style="background:var(--accent-500)">?</span><div>Étape 1<small>validation site</small></div></div>
+        <div class="node ko" data-a="pop" style="--d:950;left:860px;top:75px"><span class="ic" style="background:var(--rose)">✕</span><div>Refusée<small>motif obligatoire</small></div></div>
+        <div class="node decision" data-a="pop" style="--d:1100;left:860px;top:375px"><span class="ic" style="background:var(--accent-500)">?</span><div>Étape 2<small>validation RH</small></div></div>
+        <div class="node ok" data-a="pop" style="--d:1300;left:1220px;top:375px"><span class="ic" style="background:var(--emerald)">✓</span><div>Approuvée<small>pointage justifié</small></div></div>
+        <div class="node sys" data-a="pop" style="--d:1450;left:1220px;top:525px"><span class="ic" style="background:var(--violet)">€</span><div>Variables de paie<small>jours de congé liés</small></div></div>
+        <div class="node sys" data-a="pop" style="--d:1600;left:520px;top:525px"><span class="ic" style="background:var(--violet)">🔔</span><div>Notifications<small>à chaque étape</small></div></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:28px;gap:16px;flex-wrap:wrap;--d:1500" data-a="up">
+      <span class="chip">📅 Jours ouvrés calculés (week-ends + fériés exclus)</span>
+      <span class="chip">⚖ Solde restant affiché avant envoi</span>
+      <span class="chip">⛔ Chevauchement bloqué</span>
+      <span class="chip">🧾 Tout est tracé dans le journal</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6 ─ Leave: employee mobile -->
+<section class="slide bg-dark" data-title="Congé — saisie mobile">
+  <div class="grid-overlay"></div>
+  <div class="blob" style="width:500px;height:500px;right:-120px;top:-120px;background:#36b6b1"></div>
+  <div class="pad">
+    <div class="row grow">
+      <div class="col" style="width:560px;flex:none">
+        <span class="eyebrow" data-a="down"><span class="num">1</span>Le collaborateur</span>
+        <h2 data-a="up" style="--d:100">Demander un congé <span class="grad">en 30 secondes</span> depuis son téléphone</h2>
+        <div class="steps" style="margin-top:44px">
+          <div class="step" data-a="right" style="--d:300"><div class="n"></div><div><b>Solde toujours visible</b><span>Congés payés, maladie, exceptionnels — solde et historique.</span></div></div>
+          <div class="step" data-a="right" style="--d:450"><div class="n"></div><div><b>Calcul automatique</b><span>2 jours ouvrés du 25 au 26/01, solde après demande affiché.</span></div></div>
+          <div class="step" data-a="right" style="--d:600"><div class="n"></div><div><b>Envoi &amp; suivi</b><span>La demande part au responsable de site, avec notification.</span></div></div>
+        </div>
+      </div>
+      <div class="grow" style="display:flex;align-items:center;justify-content:center;gap:46px;position:relative">
+        <div class="halo" style="left:240px;top:80px"></div>
+        <div data-a="rise" style="--d:300"><div class="dev tilt-l"><div class="phone" style="--w:310px"><div class="screen"><img src="/deck/shots/leave-home-m.jpg" alt="Mes congés" /><div class="glare"></div></div></div></div><div class="caption">① Mes congés</div></div>
+        <div data-a="rise" style="--d:500;margin-top:-60px"><div class="dev float"><div class="phone" style="--w:330px"><div class="screen"><img src="/deck/shots/leave-form-m.jpg" alt="Nouvelle demande" /><div class="glare"></div></div></div></div><div class="caption">② Nouvelle demande</div></div>
+        <div data-a="rise" style="--d:700"><div class="dev tilt-r"><div class="phone" style="--w:310px"><div class="screen"><img src="/deck/shots/leave-submitted-m.jpg" alt="Demande envoyée" /><div class="glare"></div></div></div></div><div class="caption">③ Envoyée</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ─ Leave: site manager -->
+<section class="slide bg-light" data-title="Congé — validation site">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down"><span class="num">2</span>Le responsable de site</span>
+    <h2 data-a="up" style="--d:100">Décider en un geste, <span class="hl">au bureau ou en déplacement</span></h2>
+    <div class="grow" style="position:relative;margin-top:30px">
+      <div data-a="right" style="--d:250;position:absolute;left:0;top:10px"><div class="dev tilt-soft-l"><div class="browser" style="--w:1080px"><div class="bar"><i></i><i></i><i></i><div class="url">/hr/leave</div></div><img src="/deck/shots/leave-inbox-d.jpg" alt="Boîte de validation" /><div class="glare"></div></div></div></div>
+      <div data-a="left" style="--d:500;position:absolute;right:300px;top:-10px"><div class="dev float"><div class="phone" style="--w:300px"><div class="screen"><img src="/deck/shots/leave-inbox-m.jpg" alt="Validation mobile" /><div class="glare"></div></div></div></div></div>
+      <div data-a="left" style="--d:700;position:absolute;right:0;top:60px"><div class="dev tilt-r float delay"><div class="phone" style="--w:280px"><div class="screen"><img src="/deck/shots/leave-approved-site-m.jpg" alt="Étape 1 validée" /><div class="glare"></div></div></div></div></div>
+      <div class="tag" data-a="pop" style="--d:1000;left:620px;top:640px"><span class="pin">1</span>Demandes en attente de <u>mon</u> étape</div>
+      <div class="tag info" data-a="pop" style="--d:1150;left:1000px;top:700px"><span class="pin">2</span>Chevauchement d'équipe signalé</div>
+      <div class="tag ok" data-a="pop" style="--d:1300;right:20px;top:-10px"><span class="pin">✓</span>Étape 1 validée → RH</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ─ Leave: refusal -->
+<section class="slide bg-light" data-title="Congé — refus motivé" style="background:radial-gradient(1000px 600px at 100% 0%, rgba(225,29,72,.12), transparent 60%), var(--sand)">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <div class="row grow">
+      <div class="col" style="width:600px;flex:none">
+        <span class="eyebrow" data-a="down" style="color:var(--rose)"><span class="num" style="background:var(--rose)">2b</span>Cas du refus</span>
+        <h2 data-a="up" style="--d:100">Refuser, oui — <span class="hl">toujours avec un motif</span></h2>
+        <p class="lead" data-a="up" style="--d:200">Le bouton « Refuser » exige un commentaire. Le collaborateur est notifié immédiatement et voit la raison dans sa demande.</p>
+        <div class="steps" style="margin-top:40px">
+          <div class="step warn" data-a="right" style="--d:350"><div class="n"></div><div><b>Motif obligatoire</b><span>Impossible de refuser sans explication (5 caractères min.).</span></div></div>
+          <div class="step warn" data-a="right" style="--d:500"><div class="n"></div><div><b>Notification instantanée</b><span>Toast + cloche, sur tous les appareils ouverts.</span></div></div>
+          <div class="step warn" data-a="right" style="--d:650"><div class="n"></div><div><b>Solde restitué &amp; historisé</b><span>Le refus et son auteur restent dans le journal.</span></div></div>
+        </div>
+      </div>
+      <div class="grow" style="display:flex;align-items:center;justify-content:center;gap:70px;position:relative">
+        <div data-a="rise" style="--d:300"><div class="dev tilt-l float"><div class="phone" style="--w:340px"><div class="screen"><img src="/deck/shots/leave-refuse-m.jpg" alt="Refus avec motif" /><div class="glare"></div></div></div></div><div class="caption">Responsable : refus motivé</div></div>
+        <div data-a="zoom" style="--d:650;font-size:64px;color:var(--rose)">→</div>
+        <div data-a="rise" style="--d:800"><div class="dev tilt-r float delay"><div class="phone" style="--w:340px"><div class="screen"><img src="/deck/shots/leave-refused-m.jpg" alt="Demande refusée" /><div class="glare"></div></div></div></div><div class="caption">Collaborateur : demande refusée + motif</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 ─ Leave: HR -->
+<section class="slide bg-dark" data-title="Congé — validation RH">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down"><span class="num">3</span>Les ressources humaines</span>
+    <h2 data-a="up" style="--d:100">Validation finale, <span class="grad">historique complet</span></h2>
+    <div class="grow" style="position:relative;margin-top:26px">
+      <div data-a="right" style="--d:250;position:absolute;left:0;top:30px"><div class="dev tilt-soft-l"><div class="browser" style="--w:900px"><div class="bar"><i></i><i></i><i></i><div class="url">/hr/leave/view — étape RH</div></div><img src="/deck/shots/leave-hr-d.jpg" alt="Validation RH" /></div></div></div>
+      <div data-a="up" style="--d:500;position:absolute;left:560px;top:260px"><div class="dev float"><div class="browser" style="--w:820px"><div class="bar"><i></i><i></i><i></i><div class="url">/hr/leave/view — Approuvée</div></div><img src="/deck/shots/leave-approved-d.jpg" alt="Demande approuvée" /><div class="glare"></div></div></div></div>
+      <div data-a="left" style="--d:800;position:absolute;right:0;top:-20px"><div class="dev tilt-r float delay"><div class="phone" style="--w:290px"><div class="screen"><img src="/deck/shots/leave-notif-m.jpg" alt="Notification congé approuvé" /><div class="glare"></div></div></div></div></div>
+      <div class="tag ok" data-a="pop" style="--d:1100;right:330px;top:40px"><span class="pin">🔔</span>Ines notifiée en temps réel</div>
+      <div class="tag brand" data-a="pop" style="--d:1250;left:40px;top:700px"><span class="pin">⏱</span>Qui, quand, quelle décision — chaque étape horodatée</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ─ Leave: payroll -->
+<section class="slide bg-light" data-title="Congé — impact paie">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <div class="row grow">
+      <div class="col" style="width:600px;flex:none">
+        <span class="eyebrow" data-a="down"><span class="num">4</span>Impact paie</span>
+        <h2 data-a="up" style="--d:100">Le congé remonte <span class="hl">tout seul</span> dans les variables de paie</h2>
+        <p class="lead" data-a="up" style="--d:200">Le recalcul du mois relie chaque ligne à sa source : pointages, congés approuvés, jours fériés. Après validation RH, toute correction est motivée et historisée.</p>
+        <div class="card" data-a="up" style="--d:400;margin-top:40px;padding:26px 28px">
+          <div style="font-size:18px;font-weight:700;color:var(--ink-500);letter-spacing:.08em;text-transform:uppercase">Cycle de la période</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap;font-size:19px;font-weight:700">
+            <span class="chip" style="background:#fff7ed;border-color:#fed7aa">Ouverte</span>→<span class="chip" style="background:#f0f9ff;border-color:#bae6fd">Contrôlée site</span>→<span class="chip" style="background:var(--brand-50);border-color:var(--brand-200)">Validée RH</span>→<span class="chip" style="background:#f5f3ff;border-color:#ddd6fe">Transmise paie</span>→<span class="chip">Archivée</span>
+          </div>
+          <p style="margin-top:18px;font-size:18px;color:var(--ink-500)">Document préparatoire — ne remplace pas le bulletin de paie.</p>
+        </div>
+      </div>
+      <div class="grow" style="position:relative">
+        <div class="halo" style="left:200px;top:120px"></div>
+        <div data-a="left" style="--d:300;position:absolute;right:-20px;top:60px"><div class="dev tilt-soft-r float"><div class="browser" style="--w:1050px"><div class="bar"><i></i><i></i><i></i><div class="url">/hr/payroll/period — Sousse · janvier 2027</div></div><img src="/deck/shots/payroll-line-d.jpg" alt="Variables de paie" /><div class="glare"></div></div></div></div>
+        <div class="tag ok" data-a="pop" style="--d:900;left:40px;top:700px"><span class="pin">2</span>jours de congés payés · lien vers la demande</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 ─ Training workflow -->
+<section class="slide bg-light" data-title="Scénario formation — circuit">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down"><span class="num">2</span>Scénario · Session de formation</span>
+    <h2 data-a="up" style="--d:100">De la demande à l'attestation, <span class="hl">sans ressaisie</span></h2>
+    <div class="pipeline" style="margin-top:64px">
+      <div class="pstep" data-a="up" style="--d:250"><div class="icon g-accent"><svg><use href="#i-mega"/></svg></div><b>Demande</b><span>Particulier ou entreprise (B2B)</span><span class="who">Formation</span></div>
+      <div class="pstep" data-a="up" style="--d:400"><div class="icon g-brand"><svg><use href="#i-cal"/></svg></div><b>Session</b><span>Cours, site, salle, capacité, formateurs</span><span class="who">Formation</span></div>
+      <div class="pstep" data-a="up" style="--d:550"><div class="icon g-amber"><svg><use href="#i-alert"/></svg></div><b>Conflits</b><span>Formateur, salle, indispo, trajet, fériés</span><span class="who">Automatique</span></div>
+      <div class="pstep" data-a="up" style="--d:700"><div class="icon g-sky"><svg><use href="#i-qr"/></svg></div><b>Présence</b><span>Appel ou code QR rotatif</span><span class="who">Formateur</span></div>
+      <div class="pstep" data-a="up" style="--d:850"><div class="icon g-violet"><svg><use href="#i-book"/></svg></div><b>LMS</b><span>Leçons, vidéos, quiz, progression</span><span class="who">Apprenant</span></div>
+      <div class="pstep" data-a="up" style="--d:1000"><div class="icon g-emerald"><svg><use href="#i-award"/></svg></div><b>Attestation</b><span>Assiduité ≥ 80 % + quiz réussi</span><span class="who">Clôture</span></div>
+    </div>
+    <div class="row" style="margin-top:54px;gap:28px;--d:1200" data-a="up">
+      <div class="card stat" style="flex:1"><b style="color:var(--brand-600)">0</b><span>conflit accepté sans confirmation explicite</span></div>
+      <div class="card stat" style="flex:1"><b style="color:var(--accent-500)">30 s</b><span>durée de vie du code de présence</span></div>
+      <div class="card stat" style="flex:1"><b style="color:var(--violet)">FR · EN · AR</b><span>contenus de cours trilingues</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 ─ Planning without conflicts -->
+<section class="slide bg-dark" data-title="Formation — planifier">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down">Le responsable formation</span>
+    <h2 data-a="up" style="--d:100">Planifier <span class="grad">sans conflit</span> : formateurs, salles, sites</h2>
+    <div class="grow" style="position:relative;margin-top:26px">
+      <div data-a="right" style="--d:250;position:absolute;left:0;top:40px"><div class="dev tilt-soft-l"><div class="browser" style="--w:820px"><div class="bar"><i></i><i></i><i></i><div class="url">/training/session/new</div></div><img src="/deck/shots/session-new-d.jpg" alt="Création de session" /></div></div></div>
+      <div data-a="up" style="--d:500;position:absolute;left:520px;top:200px;z-index:2"><div class="dev float"><div class="browser" style="--w:860px"><div class="bar"><i></i><i></i><i></i><div class="url">/training/planning</div></div><img src="/deck/shots/planning-d.jpg" alt="Planning" /><div class="glare"></div></div></div></div>
+      <div data-a="left" style="--d:750;position:absolute;right:0;top:20px"><div class="dev tilt-soft-r"><div class="browser" style="--w:640px"><div class="bar"><i></i><i></i><i></i><div class="url">/training/conflicts</div></div><img src="/deck/shots/conflicts-d.jpg" alt="Conflits" /></div></div></div>
+      <div class="tag brand" data-a="pop" style="--d:1000;left:20px;top:610px"><span class="pin">1</span>Assistant de création + contrôle des conflits</div>
+      <div class="tag info" data-a="pop" style="--d:1150;left:1080px;top:720px;z-index:6"><span class="pin">2</span>Planning semaine · salles / formateurs / sites</div>
+      <div class="tag" data-a="pop" style="--d:1300;right:20px;top:470px"><span class="pin">3</span>Conflits détectés (C1–C4)</div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 ─ Trainer + check-in -->
+<section class="slide bg-light" data-title="Formation — formateur & présence">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down">Formateur &amp; apprenant</span>
+    <h2 data-a="up" style="--d:100">L'appel en 10 secondes : <span class="hl">code QR rotatif</span></h2>
+    <div class="grow" style="display:flex;align-items:center;justify-content:center;gap:40px;position:relative;margin-top:30px">
+      <div data-a="rise" style="--d:250"><div class="dev tilt-l"><div class="phone" style="--w:290px"><div class="screen"><img src="/deck/shots/teach-today-m.jpg" alt="Séances du jour" /><div class="glare"></div></div></div></div><div class="caption">① Formatrice : séances du jour</div></div>
+      <div data-a="rise" style="--d:450"><div class="dev float"><div class="phone" style="--w:310px"><div class="screen"><img src="/deck/shots/teach-qr-m.jpg" alt="Code QR" /><div class="glare"></div></div></div></div><div class="caption">② Code QR / 6 caractères (30 s)</div></div>
+      <div data-a="zoom" style="--d:700"><svg width="120" height="60" viewBox="0 0 120 60"><path d="M5 30 H100" stroke="#ef5b2e" stroke-width="5" stroke-dasharray="10 10" fill="none"><animate attributeName="stroke-dashoffset" from="40" to="0" dur="1s" repeatCount="indefinite"/></path><path d="M95 15 L115 30 L95 45" stroke="#ef5b2e" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div data-a="rise" style="--d:850"><div class="dev float delay"><div class="phone" style="--w:310px"><div class="screen"><img src="/deck/shots/checkin-m.jpg" alt="Présence confirmée" /><div class="glare"></div></div></div></div><div class="caption">③ Apprenant : présence confirmée</div></div>
+      <div class="tag ok" data-a="pop" style="--d:1200;right:0;top:20px"><span class="pin">⚡</span>Compteur du formateur mis à jour en direct</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 ─ Learner LMS -->
+<section class="slide bg-dark" data-title="Formation — LMS apprenant">
+  <div class="grid-overlay"></div>
+  <div class="blob" style="width:520px;height:520px;left:600px;bottom:-260px;background:#7c3aed;opacity:.35"></div>
+  <div class="pad">
+    <div class="row grow">
+      <div class="col" style="width:520px;flex:none">
+        <span class="eyebrow" data-a="down">L'apprenant</span>
+        <h2 data-a="up" style="--d:100">Apprendre <span class="grad">à son rythme</span>, dans sa langue</h2>
+        <div class="steps" style="margin-top:40px">
+          <div class="step" data-a="right" style="--d:300"><div class="n"></div><div><b>Reprendre où on s'est arrêté</b><span>Vidéo, PDF, article — position mémorisée.</span></div></div>
+          <div class="step" data-a="right" style="--d:450"><div class="n"></div><div><b>Quiz une question par écran</b><span>Score, explications, tentatives restantes.</span></div></div>
+          <div class="step" data-a="right" style="--d:600"><div class="n"></div><div><b>Attestation imprimable</b><span>FR, EN, AR ou bilingue FR/AR, code de vérification.</span></div></div>
+        </div>
+      </div>
+      <div class="grow" style="position:relative">
+        <div data-a="rise" style="--d:300;position:absolute;left:0;top:80px"><div class="dev tilt-l float"><div class="phone" style="--w:290px"><div class="screen"><img src="/deck/shots/learn-home-ar-m.jpg" alt="Accueil apprenant en arabe" /><div class="glare"></div></div></div></div><div class="caption">العربية · RTL</div></div>
+        <div data-a="rise" style="--d:500;position:absolute;left:330px;top:20px"><div class="dev float delay"><div class="phone" style="--w:290px"><div class="screen"><img src="/deck/shots/lesson-m.jpg" alt="Leçon" /><div class="glare"></div></div></div></div><div class="caption">Leçon</div></div>
+        <div data-a="rise" style="--d:700;position:absolute;left:660px;top:80px"><div class="dev float"><div class="phone" style="--w:290px"><div class="screen"><img src="/deck/shots/quiz-result-m.jpg" alt="Résultat du quiz" /><div class="glare"></div></div></div></div><div class="caption">Résultat du quiz</div></div>
+        <div data-a="left" style="--d:900;position:absolute;right:-30px;top:430px"><div class="dev tilt-r"><div class="browser" style="--w:520px"><div class="bar"><i></i><i></i><i></i><div class="url">/learn/certificate</div></div><img src="/deck/shots/certificate-d.jpg" alt="Attestation" /></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 ─ Communication -->
+<section class="slide bg-light" data-title="Communication">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down"><span class="num">3</span>Scénario · Annonce &amp; notifications</span>
+    <h2 data-a="up" style="--d:100">Une annonce, <span class="hl">les bonnes personnes</span> prévenues</h2>
+    <div class="row" style="margin-top:22px;gap:14px;--d:250" data-a="up">
+      <span class="chip">🎯 Audience : sites × rôles × services</span><span class="chip">👥 Nombre de destinataires en direct</span><span class="chip">✅ Accusé de lecture</span><span class="chip">⏰ Publication programmée</span>
+    </div>
+    <div class="grow" style="position:relative;margin-top:24px">
+      <div data-a="right" style="--d:300;position:absolute;left:0;top:20px"><div class="dev tilt-soft-l"><div class="browser" style="--w:760px"><div class="bar"><i></i><i></i><i></i><div class="url">/news/new — audience</div></div><img src="/deck/shots/compose-d.jpg" alt="Rédaction d'une annonce" /></div></div></div>
+      <div data-a="up" style="--d:550;position:absolute;left:560px;top:110px;z-index:2"><div class="dev float"><div class="browser" style="--w:820px"><div class="bar"><i></i><i></i><i></i><div class="url">/news</div></div><img src="/deck/shots/news-d.jpg" alt="Fil d'actualité" /><div class="glare"></div></div></div></div>
+      <div data-a="left" style="--d:800;position:absolute;right:0;top:-20px"><div class="dev tilt-r float delay"><div class="phone" style="--w:290px"><div class="screen"><img src="/deck/shots/toast-m.jpg" alt="Notification en direct" /><div class="glare"></div></div></div></div></div>
+      <div class="tag brand" data-a="pop" style="--d:1050;left:20px;top:520px"><span class="pin">1</span>Rédiger &amp; cibler l'audience</div>
+      <div class="tag info" data-a="pop" style="--d:1200;left:900px;top:-20px;z-index:6"><span class="pin">2</span>Fil d'actualité</div>
+      <div class="tag ok" data-a="pop" style="--d:1350;right:20px;top:640px;z-index:6"><span class="pin">3</span>Notification instantanée</div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 ─ Steering -->
+<section class="slide bg-dark" data-title="Pilotage">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down"><span class="num">4</span>Scénario · Piloter</span>
+    <h2 data-a="up" style="--d:100">La direction voit le groupe, <span class="grad">chaque site voit le sien</span></h2>
+    <div class="grow" style="position:relative;margin-top:26px">
+      <div data-a="right" style="--d:250;position:absolute;left:0;top:30px"><div class="dev tilt-soft-l float"><div class="browser" style="--w:1000px"><div class="bar"><i></i><i></i><i></i><div class="url">/dashboard/executive</div></div><img src="/deck/shots/exec-d.jpg" alt="Tableau de bord direction" /><div class="glare"></div></div></div></div>
+      <div data-a="left" style="--d:500;position:absolute;right:340px;top:0"><div class="dev float delay"><div class="phone" style="--w:280px"><div class="screen"><img src="/deck/shots/site-m.jpg" alt="Tableau de bord site" /><div class="glare"></div></div></div></div></div>
+      <div data-a="left" style="--d:700;position:absolute;right:0;top:250px"><div class="dev tilt-r"><div class="browser" style="--w:640px"><div class="bar"><i></i><i></i><i></i><div class="url">/assistant</div></div><img src="/deck/shots/assistant-d.jpg" alt="Assistant" /></div></div></div>
+      <div class="tag" data-a="pop" style="--d:1000;left:60px;top:690px"><span class="pin">Σ</span>Total groupe = somme des sites (vérifié)</div>
+      <div class="tag info" data-a="pop" style="--d:1150;left:560px;top:760px"><span class="pin">!</span>Données incomplètes signalées, jamais remplacées par 0</div>
+      <div class="tag ok" data-a="pop" style="--d:1300;right:40px;top:180px"><span class="pin">✦</span>Assistant : écarts avec lien vers la source</div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 ─ Mobile-first & trilingual -->
+<section class="slide bg-light" data-title="Mobile & trilingue">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <div class="row grow">
+      <div class="col" style="width:620px;flex:none">
+        <span class="eyebrow" data-a="down">Expérience</span>
+        <h2 data-a="up" style="--d:100">Pensée <span class="hl">mobile d'abord</span>, en trois langues</h2>
+        <div class="steps" style="margin-top:40px">
+          <div class="step" data-a="right" style="--d:300"><div class="n" style="background:linear-gradient(135deg,var(--accent-300),var(--accent-600))"></div><div><b>Bouton ⚡ accès rapide</b><span>Les actions clés du rôle, au centre de la barre.</span></div></div>
+          <div class="step" data-a="right" style="--d:450"><div class="n"></div><div><b>Français · English · العربية</b><span>Arabe en droite-à-gauche, chiffres latins, contenus traduits.</span></div></div>
+          <div class="step" data-a="right" style="--d:600"><div class="n"></div><div><b>Prête pour l'app mobile</b><span>Export statique compatible Capacitor (iOS / Android).</span></div></div>
+        </div>
+        <div data-a="up" style="--d:750;display:flex;gap:12px;margin-top:36px">
+          <span class="chip">🇫🇷 Français</span><span class="chip">🇬🇧 English</span><span class="chip ar" lang="ar">🇹🇳 العربية</span>
+        </div>
+      </div>
+      <div class="grow" style="display:flex;align-items:center;justify-content:center;gap:34px">
+        <div data-a="rise" style="--d:300"><div class="dev tilt-l"><div class="phone" style="--w:300px"><div class="screen"><img src="/deck/shots/quick-m.jpg" alt="Accès rapide" /><div class="glare"></div></div></div></div><div class="caption">⚡ Accès rapide</div></div>
+        <div data-a="rise" style="--d:500;margin-top:-60px"><div class="dev float"><div class="phone" style="--w:320px"><div class="screen"><img src="/deck/shots/learn-home-ar-m.jpg" alt="Arabe" /><div class="glare"></div></div></div></div><div class="caption ar" lang="ar">العربية</div></div>
+        <div data-a="rise" style="--d:700"><div class="dev tilt-r"><div class="phone" style="--w:300px"><div class="screen"><img src="/deck/shots/news-m.jpg" alt="Actualités mobile" /><div class="glare"></div></div></div></div><div class="caption">Actualités</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 ─ Try it -->
+<section class="slide bg-dark" data-title="Tester la démo">
+  <div class="grid-overlay"></div>
+  <div class="blob" style="width:600px;height:600px;right:-200px;top:-200px;background:#f8794f;opacity:.35"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down">À vous de jouer</span>
+    <h2 data-a="up" style="--d:100">Tester la démo <span class="grad">maintenant</span></h2>
+    <div class="row grow" style="margin-top:40px">
+      <div class="col" style="flex:1">
+        <p class="lead" data-a="up" style="--d:200;margin-top:0">Mot de passe commun : <b style="color:#fff;font-family:ui-monospace,Menlo,monospace">Demo@2027</b> — tous les comptes sont listés sous « Voir les comptes de test ».</p>
+        <table class="acc" data-a="up" style="--d:300;margin-top:22px">
+          <tr><td>ines.khelifi@hlv.tn</td><td>Collaboratrice — demande de congé</td></tr>
+          <tr><td>site.sousse@hlv.tn</td><td>Responsable de site — validation / refus</td></tr>
+          <tr><td>rh@hlv.tn</td><td>RH — validation finale, paie</td></tr>
+          <tr><td>formation@hlv.tn</td><td>Responsable formation — sessions, planning</td></tr>
+          <tr><td>yosra.hammami@hlv.tn</td><td>Formatrice — séances, code QR</td></tr>
+          <tr><td>rami.ferchichi@hlv.tn</td><td>Apprenant — cours, quiz (en arabe)</td></tr>
+          <tr><td>dg@hlv.tn</td><td>Direction — tableaux de bord, assistant</td></tr>
+        </table>
+      </div>
+      <div class="col" style="width:560px;flex:none;gap:26px">
+        <div class="glass" data-a="left" style="--d:400;display:flex;gap:24px;align-items:center"><img class="qr" src="/deck/qr-app.svg" alt="QR application" /><div><div style="font-size:18px;color:rgba(255,255,255,.6);font-weight:600">Application</div><div style="font-size:26px;font-weight:700;margin-top:6px">hlv-mvp.vercel.app</div></div></div>
+        <div class="glass" data-a="left" style="--d:550;display:flex;gap:24px;align-items:center"><img class="qr" src="/deck/qr-deck.svg" alt="QR présentation" /><div><div style="font-size:18px;color:rgba(255,255,255,.6);font-weight:600">Présentation animée</div><div style="font-size:26px;font-weight:700;margin-top:6px">hlv-mvp.vercel.app/deck</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 ─ Next steps -->
+<section class="slide bg-light" data-title="Prochaines étapes">
+  <div class="grid-overlay"></div>
+  <div class="pad">
+    <span class="eyebrow" data-a="down">Prochaines étapes</span>
+    <h2 data-a="up" style="--d:100">Du MVP à la <span class="hl">version 1</span></h2>
+    <div class="pipeline" style="margin-top:70px">
+      <div class="pstep" data-a="up" style="--d:250"><div class="icon g-brand"><svg><use href="#i-users"/></svg></div><b>Diagnostic sur site</b><span>Processus réels, données, règles de paie et de congés</span><span class="who">Semaine 1</span></div>
+      <div class="pstep" data-a="up" style="--d:400"><div class="icon g-accent"><svg><use href="#i-check"/></svg></div><b>V0.1 du cahier</b><span>Modules retenus, KPI validés, critères de recette</span><span class="who">Devis</span></div>
+      <div class="pstep" data-a="up" style="--d:550"><div class="icon g-violet"><svg><use href="#i-shield"/></svg></div><b>Backend sécurisé</b><span>API, base de données, contrôles côté serveur</span><span class="who">Phase 2</span></div>
+      <div class="pstep" data-a="up" style="--d:700"><div class="icon g-sky"><svg><use href="#i-zap"/></svg></div><b>Apps mobiles</b><span>Capacitor iOS / Android, notifications push</span><span class="who">Phase 2</span></div>
+      <div class="pstep" data-a="up" style="--d:850"><div class="icon g-emerald"><svg><use href="#i-globe"/></svg></div><b>Mise en service</b><span>Migration pilote, formation, recette, déploiement</span><span class="who">Phase 3</span></div>
+    </div>
+    <p class="lead" data-a="up" style="--d:1100;margin-top:60px;max-width:none;text-align:center">Merci — questions &amp; démonstration en direct.</p>
+  </div>
+  <div class="footer"><span>HLV × ITgate Group</span><span>hlv-mvp.vercel.app/deck</span></div>
+</section>
+
+</div></div>
+
+<div id="hud">
+  <span id="counter">1 / 19</span>
+  <button id="prev" aria-label="Précédent">←</button>
+  <button id="next" aria-label="Suivant">→</button>
+  <button id="full" aria-label="Plein écran">⛶</button>
+  <a href="/deck/hlv-presentation.pdf" download>PDF ⬇</a>
+</div>
+<div id="hint">← → espace · glisser sur mobile · F plein écran</div>
+
+<script>
+(() => {
+  const print = new URLSearchParams(location.search).has("print") || location.hash === "#print";
+  if (print) { document.documentElement.classList.add("print"); document.body.classList.add("print"); return; }
+  const stage = document.getElementById("stage");
+  const slides = [...document.querySelectorAll(".slide")];
+  const progress = document.getElementById("progress");
+  const counter = document.getElementById("counter");
+  let i = 0;
+
+  const fit = () => {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${s})`;
+  };
+  const go = (n, push = true) => {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, k) => {
+      el.classList.toggle("active", k === n);
+      el.classList.toggle("past", k < n);
+    });
+    i = n;
+    progress.style.width = `${((n + 1) / slides.length) * 100}%`;
+    counter.textContent = `${n + 1} / ${slides.length}`;
+    document.title = `HLV — ${slides[n].dataset.title ?? "Présentation"}`;
+    if (push) history.replaceState(null, "", `#${n + 1}`);
+  };
+  // Re-trigger entrance animations when returning to a slide.
+  const replay = (el) => { el.classList.remove("active"); void el.offsetWidth; el.classList.add("active"); };
+
+  addEventListener("resize", fit);
+  addEventListener("keydown", (e) => {
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(slides.length - 1);
+    else if (e.key.toLowerCase() === "f") toggleFull();
+    else if (e.key.toLowerCase() === "r") replay(slides[i]);
+  });
+  let x0 = null;
+  addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  document.getElementById("viewport").addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    go(i + (e.clientX > innerWidth / 2 ? 1 : -1));
+  });
+  document.getElementById("prev").onclick = () => go(i - 1);
+  document.getElementById("next").onclick = () => go(i + 1);
+  const toggleFull = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.());
+  document.getElementById("full").onclick = toggleFull;
+
+  // Subtle parallax on devices following the pointer.
+  addEventListener("pointermove", (e) => {
+    const dx = (e.clientX / innerWidth - 0.5) * 2, dy = (e.clientY / innerHeight - 0.5) * 2;
+    slides[i].querySelectorAll(".dev").forEach((d, k) => {
+      const depth = 6 + (k % 3) * 4;
+      d.style.translate = `${dx * depth}px ${dy * depth}px`;
+    });
+  });
+
+  setTimeout(() => (document.getElementById("hint").style.opacity = 0), 4000);
+  fit();
+  go((parseInt(location.hash.slice(1), 10) || 1) - 1, false);
+})();
+</script>
+</body>
+</html>

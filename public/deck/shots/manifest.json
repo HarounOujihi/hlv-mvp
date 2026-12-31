@@ -1,0 +1,217 @@
+[
+  {
+    "name": "login-m",
+    "file": "login-m.jpg",
+    "caption": "Écran de connexion sur mobile, trilingue FR / EN / AR."
+  },
+  {
+    "name": "login-d",
+    "file": "login-d.jpg",
+    "caption": "Écran de connexion sur poste de travail."
+  },
+  {
+    "name": "accounts-m",
+    "file": "accounts-m.jpg",
+    "caption": "Comptes de démonstration : un profil par rôle et par site."
+  },
+  {
+    "name": "leave-home-m",
+    "file": "leave-home-m.jpg",
+    "caption": "Ines (agente administrative, Sousse) : soldes de congés et historique de ses demandes."
+  },
+  {
+    "name": "leave-form-m",
+    "file": "leave-form-m.jpg",
+    "caption": "Nouvelle demande de congé payé : jours ouvrés calculés en direct et solde après la demande."
+  },
+  {
+    "name": "leave-submitted-m",
+    "file": "leave-submitted-m.jpg",
+    "caption": "Demande envoyée : confirmation et demande listée « Soumise » avec son circuit de validation."
+  },
+  {
+    "name": "leave-inbox-d",
+    "file": "leave-inbox-d.jpg",
+    "caption": "Amira (responsable de site) : demandes de congé à valider pour Sousse."
+  },
+  {
+    "name": "leave-inbox-m",
+    "file": "leave-inbox-m.jpg",
+    "caption": "La même boîte de validation sur mobile."
+  },
+  {
+    "name": "leave-detail-d",
+    "file": "leave-detail-d.jpg",
+    "caption": "Détail de la demande : circuit d'approbation, solde, chevauchements d'équipe et actions Approuver / Refuser."
+  },
+  {
+    "name": "leave-approved-site-m",
+    "file": "leave-approved-site-m.jpg",
+    "caption": "Étape site approuvée : la demande attend maintenant la validation RH."
+  },
+  {
+    "name": "leave-hr-d",
+    "file": "leave-hr-d.jpg",
+    "caption": "Nadia (RH groupe) approuve l'étape RH."
+  },
+  {
+    "name": "leave-approved-d",
+    "file": "leave-approved-d.jpg",
+    "caption": "Demande approuvée : circuit complet et piste d'audit."
+  },
+  {
+    "name": "leave-notif-m",
+    "file": "leave-notif-m.jpg",
+    "caption": "Ines reçoit en direct la notification « Congé approuvé »."
+  },
+  {
+    "name": "leave-refuse-m",
+    "file": "leave-refuse-m.jpg",
+    "caption": "Refus d'une seconde demande : le commentaire est obligatoire."
+  },
+  {
+    "name": "leave-refused-m",
+    "file": "leave-refused-m.jpg",
+    "caption": "Ines voit sa demande refusée avec le commentaire du responsable."
+  },
+  {
+    "name": "payroll-line-d",
+    "file": "payroll-line-d.jpg",
+    "caption": "Variables de paie de janvier (Sousse) recalculées : la ligne d'Ines reprend les 2 jours de congé payé approuvés."
+  },
+  {
+    "name": "calendar-d",
+    "file": "calendar-d.jpg",
+    "caption": "Planning des absences de l'équipe."
+  },
+  {
+    "name": "session-new-d",
+    "file": "session-new-d.jpg",
+    "caption": "Création d'une session de formation : contrôle des conflits (formateurs, salles, jours fériés)."
+  },
+  {
+    "name": "planning-d",
+    "file": "planning-d.jpg",
+    "caption": "Planning des séances de formation."
+  },
+  {
+    "name": "conflicts-d",
+    "file": "conflicts-d.jpg",
+    "caption": "Conflits de planification détectés (C1 à C4) avec suggestions de résolution."
+  },
+  {
+    "name": "session-detail-d",
+    "file": "session-detail-d.jpg",
+    "caption": "Détail d'une session : participants, présences, progression et attestations."
+  },
+  {
+    "name": "teach-today-m",
+    "file": "teach-today-m.jpg",
+    "caption": "Yosra (formatrice) : ses séances du jour."
+  },
+  {
+    "name": "teach-qr-m",
+    "file": "teach-qr-m.jpg",
+    "caption": "Pointage des présences : QR code et code à 6 caractères renouvelés toutes les 30 s."
+  },
+  {
+    "name": "checkin-m",
+    "file": "checkin-m.jpg",
+    "caption": "Rami (apprenant) a saisi le code : présence enregistrée."
+  },
+  {
+    "name": "learn-home-ar-m",
+    "file": "learn-home-ar-m.jpg",
+    "caption": "Espace apprenant de Rami en arabe (interface de droite à gauche)."
+  },
+  {
+    "name": "lesson-m",
+    "file": "lesson-m.jpg",
+    "caption": "Leçon HACCP (HYG-100) dans le lecteur de cours."
+  },
+  {
+    "name": "quiz-m",
+    "file": "quiz-m.jpg",
+    "caption": "Évaluation finale HACCP : une question par écran."
+  },
+  {
+    "name": "quiz-result-m",
+    "file": "quiz-result-m.jpg",
+    "caption": "Résultat du quiz : score, réussite et correction détaillée."
+  },
+  {
+    "name": "certificate-d",
+    "file": "certificate-d.jpg",
+    "caption": "Attestation de formation au format A4, avec code de vérification."
+  },
+  {
+    "name": "news-d",
+    "file": "news-d.jpg",
+    "caption": "Fil d'actualités du groupe sur poste de travail."
+  },
+  {
+    "name": "news-m",
+    "file": "news-m.jpg",
+    "caption": "Fil d'actualités sur mobile (responsable de site Hammamet)."
+  },
+  {
+    "name": "compose-d",
+    "file": "compose-d.jpg",
+    "caption": "Rédaction d'une annonce : ciblage de l'audience avec nombre de destinataires en direct et aperçu."
+  },
+  {
+    "name": "toast-m",
+    "file": "toast-m.jpg",
+    "caption": "Une annonce publiée depuis un autre poste apparaît en direct."
+  },
+  {
+    "name": "simulator-d",
+    "file": "simulator-d.jpg",
+    "caption": "Simulateur de notifications pour les démonstrations."
+  },
+  {
+    "name": "exec-d",
+    "file": "exec-d.jpg",
+    "caption": "Tableau de bord de la direction : indicateurs consolidés des deux sites."
+  },
+  {
+    "name": "site-m",
+    "file": "site-m.jpg",
+    "caption": "Tableau de bord du site de Hammamet sur mobile."
+  },
+  {
+    "name": "assistant-d",
+    "file": "assistant-d.jpg",
+    "caption": "Assistant : réponse à « Quels écarts ce mois-ci ? » à partir des données."
+  },
+  {
+    "name": "hr-dash-d",
+    "file": "hr-dash-d.jpg",
+    "caption": "Tableau de bord RH : effectifs, absences, contrats et paie."
+  },
+  {
+    "name": "access-m",
+    "file": "access-m.jpg",
+    "caption": "« Mes accès » : rôles et périmètre du responsable de site de Hammamet."
+  },
+  {
+    "name": "forbidden-m",
+    "file": "forbidden-m.jpg",
+    "caption": "Accès refusé à un dossier de Sousse (tentative journalisée)."
+  },
+  {
+    "name": "matrix-d",
+    "file": "matrix-d.jpg",
+    "caption": "Matrice des rôles et permissions."
+  },
+  {
+    "name": "quick-m",
+    "file": "quick-m.jpg",
+    "caption": "Accès rapide du responsable formation sur mobile."
+  },
+  {
+    "name": "sites-d",
+    "file": "sites-d.jpg",
+    "caption": "Les sites du groupe : Hammamet, Sousse et Nabeul (regroupé)."
+  }
+]
