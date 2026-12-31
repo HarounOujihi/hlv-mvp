@@ -9,7 +9,7 @@ export const SEAT_STATUSES: Record<Enrollment["status"], boolean> = {
 };
 
 export interface EnrollmentStats {
-  /** present+late / attendance records on done slots (null when no done slot). */
+  /** (present+late) / done slots of the session — a done slot without a record counts as absent; null when no slot is done. */
   attendancePct: number | null;
   /** completed required lessons / required lessons. */
   progressPct: number;
@@ -33,7 +33,7 @@ export function enrollmentStats(
   const required = ctx.requiredLessonIds;
   const scores = ctx.attempts.filter((q) => q.enrollmentId === enrollment.id).map((q) => q.score);
   return {
-    attendancePct: att.length ? presentish / att.length : null,
+    attendancePct: ctx.doneSlotIds.size ? presentish / ctx.doneSlotIds.size : null,
     progressPct: required.length ? required.filter((id) => done.has(id)).length / required.length : 0,
     bestScore: scores.length ? Math.max(...scores) : null,
     doneSlots: ctx.doneSlotIds.size,

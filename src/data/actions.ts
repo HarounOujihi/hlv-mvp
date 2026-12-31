@@ -4,6 +4,7 @@ import type { Draft } from "immer";
 import { can, primaryRole, type Permission } from "@/domain/permissions";
 import type { AuditEntry, DB, Id, MessageRef, Notification, User } from "@/domain/types";
 import { nowISO } from "@/lib/clock";
+import { cyrb53 } from "@/lib/hash";
 import { getDB, mutateDB } from "./store";
 import { useSession } from "./session";
 
@@ -38,7 +39,9 @@ export interface NotifyInput {
 }
 
 export function appendNotification(draft: Draft<DB>, n: NotifyInput): void {
-  const id = newId("ntf");
+  // Deduped reminders get a deterministic id: two tabs racing write the same record, never two.
+  const id = n.dedupeKey ? `ntf_${cyrb53(`${n.dedupeKey}|${n.userId}`).toString(36)}` : newId("ntf");
+  if (n.dedupeKey && draft.notifications[id]) return;
   draft.notifications[id] = { ...n, id, at: nowISO(), read: false, severity: n.severity ?? "info" } as Draft<Notification>;
 }
 

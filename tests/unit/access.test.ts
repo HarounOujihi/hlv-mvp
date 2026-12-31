@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs";
+import { join, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 import { TEST_ACCOUNTS } from "@/data/seed";
 import { can, rolesOf } from "@/domain/permissions";
@@ -56,6 +58,16 @@ describe("site scope", () => {
 describe("route access map", () => {
   it("maps every navigation entry", () => {
     for (const item of NAV_ITEMS) expect(ruleFor(item.href), item.href).toBeDefined();
+  });
+
+  it("covers every page under (app) with a rule (default-deny would otherwise lock it)", () => {
+    const root = join(process.cwd(), "src/app/(app)");
+    const pages = (readdirSync(root, { recursive: true }) as string[]).filter((p) => p.endsWith(`${sep}page.tsx`) || p === "page.tsx");
+    expect(pages.length).toBeGreaterThan(40);
+    for (const page of pages) {
+      const route = `/${page.split(sep).slice(0, -1).join("/")}/`;
+      expect(ruleFor(route), route).toBeDefined();
+    }
   });
 
   it("denies unmapped paths by default", () => {

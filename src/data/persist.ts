@@ -2,21 +2,30 @@
 // since `buildSeed()` (+ meta). This keeps the payload tiny (iOS WebKit stores UTF-16 and
 // caps localStorage at 5 MiB; the full DB would be ~6.4 MiB there).
 import type { CollectionKey, DB, Id } from "@/domain/types";
-import { buildSeed, SEED_VERSION } from "./seed";
+import { cyrb53 } from "@/lib/hash";
+import { buildSeed } from "./seed";
 
 export interface DBDiff {
-  seedVersion: number;
+  /** Fingerprint of the seed the diff was taken against; any seed change invalidates it. */
+  seed: number;
   meta: DB["meta"];
   upserts: Partial<Record<CollectionKey, Record<Id, unknown>>>;
   deletes: Partial<Record<CollectionKey, Id[]>>;
 }
 
 let baselineCache: DB | null = null;
+let fingerprintCache: number | null = null;
 
 /** The seed, built once per page load. Never mutated: the store only replaces it via immer. */
 export function baseline(): DB {
   baselineCache ??= buildSeed();
   return baselineCache;
+}
+
+/** Content hash of the seed (not a hand-bumped version), so stale diffs are never replayed. */
+export function baselineFingerprint(): number {
+  fingerprintCache ??= cyrb53(JSON.stringify(baseline()));
+  return fingerprintCache;
 }
 
 function collections(db: DB): CollectionKey[] {
@@ -39,7 +48,31 @@ export function diffDB(base: DB, db: DB): DBDiff {
     const removed = Object.keys(old).filter((id) => !(id in cur));
     if (removed.length) deletes[key] = removed;
   }
-  return { seedVersion: SEED_VERSION, meta: db.meta, upserts, deletes };
+  return { seed: baselineFingerprint(), meta: db.meta, upserts, deletes };
+}
+
+/**
+ * For a DB that shares no references with the baseline (e.g. a restored JSON backup):
+ * reuse baseline records that are structurally equal, so the next diff stays small.
+ */
+export function rebase(base: DB, db: DB): DB {
+  const out = { ...db } as unknown as Record<CollectionKey, Record<Id, unknown>>;
+  for (const key of collections(db)) {
+    const cur = db[key] as Record<Id, unknown>;
+    const old = (base[key] ?? {}) as Record<Id, unknown>;
+    const col: Record<Id, unknown> = {};
+    let same = Object.keys(cur).length === Object.keys(old).length;
+    for (const id in cur) {
+      const prev = old[id];
+      if (prev !== undefined && JSON.stringify(prev) === JSON.stringify(cur[id])) col[id] = prev;
+      else {
+        col[id] = cur[id];
+        same = false;
+      }
+    }
+    out[key] = same ? old : col;
+  }
+  return out as unknown as DB;
 }
 
 /** Rebuild a DB from the baseline + diff, sharing untouched records with the baseline. */

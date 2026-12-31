@@ -12,14 +12,16 @@ export async function saveAndShare(fileName: string, blob: Blob): Promise<void> 
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+// Executor form on purpose: Promise.withResolvers is missing before iOS 17.4 / Chrome 119 WebViews.
 export function pickFile(accept: string): Promise<File | null> {
-  const { promise, resolve } = Promise.withResolvers<File | null>();
-  const input = document.createElement("input");
-  input.type = "file";
-  input.accept = accept;
-  input.onchange = () => resolve(input.files?.[0] ?? null);
-  input.click();
-  return promise;
+  return new Promise((resolve) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = accept;
+    input.onchange = () => resolve(input.files?.[0] ?? null);
+    input.addEventListener("cancel", () => resolve(null));
+    input.click();
+  });
 }
 
 interface BarcodeDetectorLike {
@@ -44,8 +46,11 @@ const SYSTEM_PREF_KEY = "hlv-system-notifications";
 
 export type SystemNotificationState = "unsupported" | "denied" | "off" | "on";
 
+/** Android Chrome/WebView expose `Notification` but forbid its constructor (service workers only). */
+let constructorUnusable = typeof navigator !== "undefined" && /Android/i.test(navigator.userAgent);
+
 export function systemNotificationState(): SystemNotificationState {
-  if (typeof window === "undefined" || !("Notification" in window)) return "unsupported";
+  if (typeof window === "undefined" || !("Notification" in window) || constructorUnusable) return "unsupported";
   if (Notification.permission === "denied") return "denied";
   return Notification.permission === "granted" && localStorage.getItem(SYSTEM_PREF_KEY) === "on" ? "on" : "off";
 }
@@ -64,12 +69,17 @@ export function disableSystemNotifications(): void {
 
 export function showSystemNotification(title: string, body: string, tag: string, onClick: () => void): void {
   if (systemNotificationState() !== "on") return;
-  const n = new Notification(title, { body, tag, icon: "/icon.svg", badge: "/icon.svg" });
-  n.onclick = () => {
-    window.focus();
-    onClick();
-    n.close();
-  };
+  try {
+    const n = new Notification(title, { body, tag, icon: "/icon.svg", badge: "/icon.svg" });
+    n.onclick = () => {
+      window.focus();
+      onClick();
+      n.close();
+    };
+  } catch {
+    // "Illegal constructor" on some mobile engines: keep the in-app toast only from now on.
+    constructorUnusable = true;
+  }
 }
 
 export function haptic(): void {

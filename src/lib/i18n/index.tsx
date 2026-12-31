@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
-import { IntlProvider, useFormatter, useLocale, useTranslations } from "use-intl";
+import { IntlProvider, useLocale, useTranslations } from "use-intl";
 import { useSession } from "@/data/session";
 import type { HHmm, ISODate, ISODateTime, Locale, LocalizedText, MessageRef } from "@/domain/types";
 import { frMessages, loadMessages, type Messages } from "@/messages";
@@ -117,27 +117,54 @@ export interface Formatters {
   hours(h: number): string;
 }
 
+const RELATIVE_STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
+  ["second", 60], ["minute", 60], ["hour", 24], ["day", 7], ["week", 4.345], ["month", 12], ["year", Number.POSITIVE_INFINITY],
+];
+
+/**
+ * Pure formatters on pinned Intl locales (en-GB → dd/MM/yyyy, ar-TN with Latin digits) and the
+ * business time zone, independent of the device's ICU defaults (plans/14 §1, D-10).
+ */
+export function createFormatters(locale: Locale, nowMs: () => number = now): Formatters {
+  const intl = intlLocaleOf(locale);
+  const dt = (opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intl, { timeZone: TZ, ...opts });
+  const fDate = dt({ day: "2-digit", month: "2-digit", year: "numeric" });
+  const fShort = dt({ day: "numeric", month: "short" });
+  const fLong = dt({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const fWeekday = dt({ weekday: "short" });
+  const fMonthYear = dt({ month: "long", year: "numeric" });
+  const fMonth = dt({ month: "short" });
+  const fTime = dt({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const fDateTime = dt({ day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const fRel = new Intl.RelativeTimeFormat(intl, { numeric: "auto" });
+  const month = (v: ISODate | string | number | Date) => asDate(typeof v === "string" && v.length === 7 ? `${v}-15` : v);
+  return {
+    date: (v) => fDate.format(asDate(v)),
+    dateShort: (v) => fShort.format(asDate(v)),
+    dateLong: (v) => fLong.format(asDate(v)),
+    weekdayShort: (v) => fWeekday.format(asDate(v)),
+    monthYear: (v) => fMonthYear.format(month(v)),
+    monthShort: (v) => fMonth.format(month(v)),
+    time: (v) => (typeof v === "string" && v.length === 5 ? v : fTime.format(asDate(v))),
+    dateTime: (v) => fDateTime.format(asDate(v)),
+    relative: (v) => {
+      let value = (asDate(v).getTime() - nowMs()) / 1000;
+      for (const [unit, size] of RELATIVE_STEPS) {
+        if (Math.abs(value) < size) return fRel.format(Math.round(value), unit);
+        value /= size;
+      }
+      return fRel.format(Math.round(value), "year");
+    },
+    number: (n, digits = 0) => new Intl.NumberFormat(intl, { maximumFractionDigits: digits }).format(n),
+    pct: (r, digits = 0) => (r == null ? "—" : new Intl.NumberFormat(intl, { style: "percent", maximumFractionDigits: digits }).format(r)),
+    tnd: (m) => new Intl.NumberFormat(intl, { style: "currency", currency: "TND", maximumFractionDigits: 0 }).format(m / 1000),
+    hours: (h) => new Intl.NumberFormat(intl, { style: "unit", unit: "hour", unitDisplay: "narrow", maximumFractionDigits: 1 }).format(h),
+  };
+}
+
 export function useFmt(): Formatters {
-  const format = useFormatter();
   const locale = useLocale();
-  return useMemo<Formatters>(() => {
-    const intl = intlLocaleOf(locale);
-    return {
-      date: (v) => format.dateTime(asDate(v), { day: "2-digit", month: "2-digit", year: "numeric" }),
-      dateShort: (v) => format.dateTime(asDate(v), { day: "numeric", month: "short" }),
-      dateLong: (v) => format.dateTime(asDate(v), { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
-      weekdayShort: (v) => format.dateTime(asDate(v), { weekday: "short" }),
-      monthYear: (v) => format.dateTime(asDate(typeof v === "string" && v.length === 7 ? `${v}-15` : v), { month: "long", year: "numeric" }),
-      monthShort: (v) => format.dateTime(asDate(typeof v === "string" && v.length === 7 ? `${v}-15` : v), { month: "short" }),
-      time: (v) => (typeof v === "string" && v.length === 5 ? v : format.dateTime(asDate(v), { hour: "2-digit", minute: "2-digit", hour12: false })),
-      dateTime: (v) => format.dateTime(asDate(v), { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }),
-      relative: (v) => format.relativeTime(asDate(v), now()),
-      number: (n, digits = 0) => new Intl.NumberFormat(intl, { maximumFractionDigits: digits }).format(n),
-      pct: (r, digits = 0) => (r == null ? "—" : new Intl.NumberFormat(intl, { style: "percent", maximumFractionDigits: digits }).format(r)),
-      tnd: (m) => new Intl.NumberFormat(intl, { style: "currency", currency: "TND", maximumFractionDigits: 0 }).format(m / 1000),
-      hours: (h) => new Intl.NumberFormat(intl, { style: "unit", unit: "hour", unitDisplay: "narrow", maximumFractionDigits: 1 }).format(h),
-    };
-  }, [format, locale]);
+  return useMemo(() => createFormatters(locale), [locale]);
 }
 
 export { useLocale, useTranslations };

@@ -5,8 +5,7 @@ import { toast } from "sonner";
 import { create } from "zustand";
 import { persist, type PersistStorage, type StorageValue } from "zustand/middleware";
 import type { CollectionKey, DB } from "@/domain/types";
-import { applyDiff, baseline, diffDB, type DBDiff } from "./persist";
-import { SEED_VERSION } from "./seed";
+import { applyDiff, baseline, baselineFingerprint, diffDB, rebase, type DBDiff } from "./persist";
 
 export const DB_STORAGE_KEY = "hlv-db";
 
@@ -25,7 +24,7 @@ const diffStorage: PersistStorage<Persisted> = {
     try {
       const parsed = JSON.parse(raw) as StorageValue<{ diff: DBDiff | null }>;
       const diff = parsed.state.diff;
-      const db = diff && diff.seedVersion === SEED_VERSION ? applyDiff(baseline(), diff) : null;
+      const db = diff && diff.seed === baselineFingerprint() ? applyDiff(baseline(), diff) : null;
       return { state: { db }, version: parsed.version };
     } catch {
       return null; // corrupted payload: reseed
@@ -60,13 +59,20 @@ export const useDBStore = create<DBState>()(
 );
 
 let seeding: Promise<void> | null = null;
+const STALE_ANCHOR_MS = 12 * 60 * 60 * 1000;
 
 /** Hydrate from localStorage (seed + diff), or start from the seed on first visit / version bump. */
 export function initDB(): Promise<void> {
   if (seeding) return seeding;
   seeding = (async () => {
     await useDBStore.persist.rehydrate();
-    if (!useDBStore.getState().db) resetDB();
+    const db = useDBStore.getState().db;
+    if (!db) resetDB();
+    else if (Date.now() - db.meta.demoAnchor.realTime > STALE_ANCHOR_MS) {
+      // Reopened hours/days later: restart the demo clock at the anchored demo time so the
+      // planted "today" (slots, gaps, scheduled post) lines up again. Data is kept.
+      useDBStore.setState({ db: produce(db, (d) => void (d.meta.demoAnchor.realTime = Date.now())) });
+    }
     useDBStore.setState({ hydrated: true });
   })();
   return seeding;
@@ -81,8 +87,9 @@ export function resetDB(demoTime?: number): void {
   useDBStore.setState({ db });
 }
 
+/** Restore (backup import): structurally-equal records are re-shared with the seed so persistence stays a small diff. */
 export function replaceDB(db: DB): void {
-  useDBStore.setState({ db });
+  useDBStore.setState({ db: rebase(baseline(), db) });
 }
 
 export function installCrossTabSync(): () => void {
