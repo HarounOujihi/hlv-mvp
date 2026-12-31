@@ -1,0 +1,240 @@
+{
+  "noScope": "No site in your scope for this dashboard.",
+  "dataAsOf": "Data as of {date}",
+  "footnote": "Indicators computed live on the data in your scope. Totals follow each indicator's aggregation rule (sum, Σ numerators / Σ denominators, union).",
+  "kpi": {
+    "hr": {
+      "headcount": "Active headcount",
+      "absence_rate": "Absence rate",
+      "presence_rate": "Presence rate",
+      "leave_days": "Leave days taken",
+      "overtime_hours": "Overtime hours",
+      "open_anomalies": "Open time-tracking anomalies",
+      "payroll_cost_validated": "Validated payroll cost (indicative)"
+    },
+    "trn": {
+      "sessions_planned": "Planned sessions",
+      "sessions_delivered": "Delivered sessions",
+      "fill_rate": "Fill rate",
+      "attendance_rate": "Attendance rate",
+      "completion_rate": "Pass rate",
+      "learners_trained": "Learners trained",
+      "training_hours": "Training hours delivered",
+      "cancellations": "Cancellations",
+      "b2b_sessions": "B2B trainings",
+      "b2b_pipeline": "B2B pipeline",
+      "satisfaction": "Satisfaction",
+      "lms_progress": "Average LMS progress",
+      "trainer_cost": "External trainer cost (indicative)"
+    }
+  },
+  "formula": {
+    "hr": {
+      "headcount": "Number of active employees at the end of the period.",
+      "absence_rate": "Absence hours (leave included) / expected hours, on days with time data available.",
+      "presence_rate": "Hours worked within the expected schedule / expected hours, on days with time data available.",
+      "leave_days": "Sum of approved leave days within the period.",
+      "overtime_hours": "Sum of hours worked beyond the expected schedule.",
+      "open_anomalies": "Number of time entries with an unresolved anomaly.",
+      "payroll_cost_validated": "Sum of the indicative cost of payroll lines in HR-validated periods."
+    },
+    "trn": {
+      "sessions_planned": "Non-cancelled sessions with at least one class in the period.",
+      "sessions_delivered": "Completed or closed sessions ending in the period.",
+      "fill_rate": "Validated enrolments / seats offered, for sessions starting in the period.",
+      "attendance_rate": "(Present + late) / attendance records on delivered classes.",
+      "completion_rate": "Passed enrolments / (passed + not validated).",
+      "learners_trained": "Distinct learners who passed a session ending in the period.",
+      "training_hours": "Sum of the duration of delivered classes.",
+      "cancellations": "Cancelled sessions + cancelled classes.",
+      "b2b_sessions": "Sessions linked to a company and active in the period.",
+      "b2b_pipeline": "Open B2B requests (estimated amount alongside).",
+      "satisfaction": "Average overall rating of the evaluations received.",
+      "lms_progress": "Average progress of in-progress enrolments.",
+      "trainer_cost": "Hours delivered by external trainers × hourly rate."
+    }
+  },
+  "aggregation": {
+    "sum": "Sum of sites",
+    "ratio": "Σ numerators / Σ denominators",
+    "distinct": "Union of sites (no duplicates)"
+  },
+  "info": {
+    "frequency": "Frequency",
+    "owner": "Owner",
+    "aggregation": "Consolidation"
+  },
+  "missing": {
+    "timeImport": "{site}: {n, plural, one {# day without time data} other {# days without time data}} ({dates})",
+    "attendance": "{site}: {n, plural, one {# class without attendance} other {# classes without attendance}}",
+    "payroll": "{site}: payroll not validated ({months})",
+    "noData": "No data for the period"
+  },
+  "card": {
+    "vsPrevious": "vs {value}",
+    "target": "Target {value}",
+    "incomplete": "Incomplete data: value computed on the available data"
+  },
+  "period": {
+    "range": "From {from} to {to}"
+  },
+  "activity": {
+    "label": "Activity",
+    "all": "All activities",
+    "hrUnaffected": "Not affected by the activity filter",
+    "matrixNote": "Filter “{activity}”: HR indicators are not affected and targets do not apply to filtered training indicators."
+  },
+  "executive": {
+    "eyebrow": "Group steering",
+    "title": "Executive dashboard",
+    "synthesis": "Summary",
+    "synthesisHint": "Value, change vs previous period, target and 6-month trend."
+  },
+  "completeness": {
+    "title": "Time data {pct} complete"
+  },
+  "compare": {
+    "title": "Site comparison",
+    "hint": "Tap a site to open its dashboard.",
+    "kpi": "Indicator"
+  },
+  "matrix": {
+    "title": "All indicators by site",
+    "hint": "The Total column is consolidated with each indicator's own rule.",
+    "kpi": "Indicator"
+  },
+  "trends": {
+    "title": "6-month trends",
+    "hint": "By site, month by month."
+  },
+  "alerts": {
+    "title": "Alerts",
+    "hint": "Threshold breaches and assistant findings.",
+    "none": "No alert for the period",
+    "crit": "Critical threshold exceeded: {value}",
+    "warn": "Warning threshold reached: {value}"
+  },
+  "b2b": {
+    "title": "B2B activity",
+    "amount": "Open pipeline: {amount}",
+    "won": "{n, plural, one {# delivered} other {# delivered}}",
+    "lost": "{n, plural, one {# lost} other {# lost}}",
+    "open": "See requests"
+  },
+  "site": {
+    "thisMonth": "This month",
+    "lastMonth": "Last month",
+    "inactive": "Inactive site — history kept",
+    "today": "Today · {date}",
+    "slotsToday": "Today's classes",
+    "slotsMarked": "{n} of {total} with attendance taken",
+    "presentToday": "Employees present",
+    "pendingApprovals": "Pending approvals",
+    "approvalsDetail": "Leave {leave} · Corrections {corrections} · Enrolments {enrollments}",
+    "slotsTitle": "Today's classes",
+    "noSlots": "No class today on this site",
+    "attendanceTaken": "{n} present out of {total}",
+    "attendanceMissing": "Attendance to take",
+    "attendanceLater": "Upcoming",
+    "ongoingTitle": "Ongoing sessions",
+    "noOngoing": "No ongoing session",
+    "learners": "{n, plural, =0 {no learner} one {# learner} other {# learners}}",
+    "progress": "Progress",
+    "attendance": "Attendance",
+    "enrolTitle": "Enrolments",
+    "enrolHint": "Upcoming sessions: fill rate and minimum participants.",
+    "noUpcoming": "No upcoming session",
+    "seats": "{n}/{capacity} seats",
+    "underMin": "Below minimum ({min})",
+    "presenceTitle": "Presence · {period}",
+    "costsTitle": "Costs & variances",
+    "costsHint": "Indicative costs, not accounting, compared with the previous period.",
+    "targetsTitle": "Against targets",
+    "targetsHint": "Each indicator against its monthly target and the previous period.",
+    "noTarget": "No target",
+    "openValidations": "{n, plural, one {# pending approval} other {# pending approvals}}"
+  },
+  "reports": {
+    "title": "Reports",
+    "subtitle": "Preview, A4 printing and CSV export, always limited to your scope.",
+    "open": "Open report",
+    "noScope": "No site in your scope for this report.",
+    "eyebrow": "HLV · Report",
+    "exported": "{n, plural, one {# row exported} other {# rows exported}}",
+    "groupBy": "Group by",
+    "external": {
+      "session_report": {
+        "title": "Session report",
+        "description": "Attendance, progress, results and evaluations of one session.",
+        "cta": "Pick a session, then its “Report” tab"
+      },
+      "payroll_variables": {
+        "title": "Payroll variables statement",
+        "description": "Monthly variables per employee and checks before sending to payroll.",
+        "cta": "Open payroll periods"
+      }
+    },
+    "types": {
+      "site_monthly": {
+        "title": "Monthly site report",
+        "description": "All indicators for the month, compared with the previous month and targets, with session details."
+      },
+      "training": {
+        "title": "Training report",
+        "description": "Hours, fill rate, attendance and satisfaction by session, trainer or activity."
+      },
+      "hr_monthly": {
+        "title": "Monthly HR report",
+        "description": "Headcount, absences, overtime and anomalies, by department."
+      },
+      "b2b_pipeline": {
+        "title": "B2B pipeline",
+        "description": "Company requests by status with estimated amounts."
+      }
+    },
+    "sections": {
+      "kpis": "Indicators",
+      "departments": "By department",
+      "training": "Training activity"
+    },
+    "cols": {
+      "kpi": "Indicator",
+      "department": "Department",
+      "company": "Company",
+      "headcount": "Participants",
+      "amount": "Estimated amount",
+      "created": "Created on",
+      "courses": "Courses",
+      "sessions": "Sessions"
+    },
+    "groups": {
+      "session": "Session",
+      "trainer": "Trainer",
+      "activity": "Activity"
+    },
+    "footer": {
+      "generatedAt": "Generated on",
+      "generatedBy": "By",
+      "scope": "Scope",
+      "filters": "Filters",
+      "completeness": "Data completeness",
+      "complete": "Data complete for the period.",
+      "definitions": "Definitions of the indicators used",
+      "disclaimer": "Indicative costs, not accounting. Document generated by the HLV platform."
+    }
+  },
+  "finance": {
+    "title": "Budget & actuals",
+    "subtitle": "Budget lines by site and month, read-only.",
+    "banner": "Demo — not accounting",
+    "bannerHint": "Demonstration amounts. Official accounting and bank reconciliation stay outside the application.",
+    "empty": "No budget line in your scope",
+    "planned": "Budget",
+    "actual": "Actual",
+    "variance": "Variance",
+    "byMonth": "Budget and actual by month",
+    "byCategory": "By category",
+    "category": "Category",
+    "scopeNote": "Scope: {sites}"
+  }
+}

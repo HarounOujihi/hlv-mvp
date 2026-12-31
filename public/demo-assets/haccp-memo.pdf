@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 1804 >>
+stream
+0.09 0.6 0.59 rg 0 762 595 80 re f
+1 1 1 rg BT /F2 24 Tf 48 800 Td (Memo HACCP) Tj ET
+BT /F1 12 Tf 48 778 Td (Les reflexes a afficher en cuisine) Tj ET
+0.1 0.12 0.15 rg
+0.09 0.6 0.59 rg 48 716 18 18 re f 1 1 1 rg BT /F2 11 Tf 53 721 Td (1) Tj ET
+0.1 0.12 0.15 rg BT /F1 12 Tf 78 720 Td (Lavez-vous les mains avant chaque prise de poste et apres chaque pause.) Tj ET
+0.09 0.6 0.59 rg 48 682 18 18 re f 1 1 1 rg BT /F2 11 Tf 53 687 Td (2) Tj ET
+0.1 0.12 0.15 rg BT /F1 12 Tf 78 686 Td (Chambre froide positive : entre 0 et +4 C. Relevez la temperature 2 fois/jour.) Tj ET
+0.09 0.6 0.59 rg 48 648 18 18 re f 1 1 1 rg BT /F2 11 Tf 53 653 Td (3) Tj ET
+0.1 0.12 0.15 rg BT /F1 12 Tf 78 652 Td (Congelateur : -18 C ou moins. Ne jamais recongeler un produit decongele.) Tj ET
+0.09 0.6 0.59 rg 48 614 18 18 re f 1 1 1 rg BT /F2 11 Tf 53 619 Td (4) Tj ET
+0.1 0.12 0.15 rg BT /F1 12 Tf 78 618 Td (Cuisson a coeur : 75 C minimum pour les volailles et les viandes hachees.) Tj ET
+0.09 0.6 0.59 rg 48 580 18 18 re f 1 1 1 rg BT /F2 11 Tf 53 585 Td (5) Tj ET
+0.1 0.12 0.15 rg BT /F1 12 Tf 78 584 Td (Refroidissement rapide : de +63 C a +10 C en moins de 2 heures.) Tj ET
+0.09 0.6 0.59 rg 48 546 18 18 re f 1 1 1 rg BT /F2 11 Tf 53 551 Td (6) Tj ET
+0.1 0.12 0.15 rg BT /F1 12 Tf 78 550 Td (Separez le cru et le cuit : planches et ustensiles codes par couleur.) Tj ET
+0.09 0.6 0.59 rg 48 512 18 18 re f 1 1 1 rg BT /F2 11 Tf 53 517 Td (7) Tj ET
+0.1 0.12 0.15 rg BT /F1 12 Tf 78 516 Td (Etiquetez chaque preparation : nom, date de fabrication, DLC.) Tj ET
+0.09 0.6 0.59 rg 48 478 18 18 re f 1 1 1 rg BT /F2 11 Tf 53 483 Td (8) Tj ET
+0.1 0.12 0.15 rg BT /F1 12 Tf 78 482 Td (Signalez tout produit suspect a votre responsable.) Tj ET
+0.55 0.6 0.65 rg BT /F1 9 Tf 48 40 Td (HLV - Document pedagogique de demonstration) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000348 00000 n 
+0000000450 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2305
+%%EOF

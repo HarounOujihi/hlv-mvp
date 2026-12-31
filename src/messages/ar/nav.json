@@ -1,0 +1,201 @@
+{
+  "groups": {
+    "steering": "القيادة",
+    "training": "التكوين",
+    "hr": "الموارد البشرية",
+    "teach": "فضاء المكوّن",
+    "learn": "تعلّمي",
+    "client": "فضاء المؤسسة",
+    "me": "فضائي",
+    "admin": "الإدارة"
+  },
+  "items": {
+    "dashboardExecutive": "لوحة قيادة الإدارة",
+    "dashboardSite": "لوحة قيادة الموقع",
+    "dashboardHr": "لوحة الموارد البشرية",
+    "dashboardTraining": "لوحة التكوين",
+    "reports": "التقارير",
+    "assistant": "المساعد",
+    "finance": "المالية",
+    "sessions": "الدورات",
+    "planning": "الجدول الزمني",
+    "catalog": "الفهرس",
+    "conflicts": "التعارضات",
+    "learners": "المتكوّنون",
+    "trainers": "المكوّنون",
+    "b2b": "طلبات المؤسسات",
+    "companies": "المؤسسات",
+    "employees": "الأعوان",
+    "time": "تسجيل الحضور",
+    "leave": "العطل",
+    "payroll": "الأجور",
+    "teachToday": "اليوم",
+    "teachSessions": "دوراتي",
+    "teachPlanning": "جدولي",
+    "teachAvailability": "أوقات التوفر",
+    "teachActivity": "نشاطي",
+    "learnHome": "الرئيسية",
+    "learnCourses": "تكويناتي",
+    "learnPlanning": "جدولي",
+    "learnCatalog": "الفهرس",
+    "learnCertificates": "الشهادات",
+    "clientHome": "الرئيسية",
+    "clientRequests": "الطلبات",
+    "clientSessions": "الدورات",
+    "clientLearners": "الموظفون",
+    "news": "الأخبار",
+    "me": "ملفي",
+    "myLeave": "عطلي",
+    "myTime": "حضوري",
+    "validations": "المصادقات",
+    "notifications": "الإشعارات",
+    "myAccess": "صلاحياتي",
+    "sites": "المواقع",
+    "users": "الحسابات",
+    "audit": "سجل العمليات",
+    "settings": "الإعدادات",
+    "accessMatrix": "مصفوفة الصلاحيات",
+    "notifySimulator": "محاكي الإشعارات"
+  },
+  "short": {
+    "dashboardExecutive": "الرئيسية",
+    "dashboardSite": "الرئيسية",
+    "dashboardHr": "الرئيسية",
+    "dashboardTraining": "الرئيسية",
+    "teachToday": "اليوم",
+    "learnHome": "الرئيسية",
+    "clientHome": "الرئيسية",
+    "teachSessions": "الدورات",
+    "teachPlanning": "الجدول",
+    "teachAvailability": "التوفر",
+    "learnCourses": "تكويناتي",
+    "learnPlanning": "الجدول",
+    "learnCertificates": "الشهادات",
+    "myLeave": "العطل",
+    "myTime": "الحضور",
+    "news": "الأخبار",
+    "me": "ملفي",
+    "notifications": "التنبيهات",
+    "clientRequests": "الطلبات",
+    "clientSessions": "الدورات",
+    "clientLearners": "الفريق",
+    "reports": "التقارير",
+    "assistant": "المساعد",
+    "sites": "المواقع",
+    "users": "الحسابات",
+    "audit": "السجل",
+    "settings": "الإعدادات",
+    "sessions": "الدورات",
+    "planning": "الجدول",
+    "catalog": "الفهرس",
+    "employees": "الأعوان",
+    "time": "الحضور",
+    "leave": "العطل",
+    "payroll": "الأجور",
+    "validations": "المصادقات"
+  },
+  "home": "الرئيسية",
+  "more": "المزيد",
+  "menu": "القائمة",
+  "openMenu": "فتح القائمة",
+  "collapse": "طيّ",
+  "expand": "توسيع",
+  "skipToContent": "الانتقال إلى المحتوى",
+  "quick": {
+    "title": "وصول سريع",
+    "subtitle": "اختصاراتك الأكثر استعمالًا",
+    "open": "فتح الوصول السريع",
+    "publishNews": {
+      "title": "نشر إعلان",
+      "desc": "إعلام الفرق المعنية"
+    },
+    "news": {
+      "title": "الأخبار",
+      "desc": "آخر إعلانات المجموعة"
+    },
+    "newSession": {
+      "title": "دورة جديدة",
+      "desc": "برمجة تكوين"
+    },
+    "planning": {
+      "title": "الجدول الزمني",
+      "desc": "الحصص والقاعات والمكوّنون"
+    },
+    "conflicts": {
+      "title": "التعارضات",
+      "desc": "تداخلات يجب حلّها"
+    },
+    "validations": {
+      "title": "المصادقات",
+      "desc": "طلبات في انتظارك"
+    },
+    "timeToday": {
+      "title": "حضور اليوم",
+      "desc": "الحضور والإخلالات"
+    },
+    "leaveInbox": {
+      "title": "عطل للمصادقة",
+      "desc": "الطلبات والرزنامة"
+    },
+    "requestLeave": {
+      "title": "طلب عطلة",
+      "desc": "الرصيد وطلب جديد"
+    },
+    "myTime": {
+      "title": "حضوري",
+      "desc": "ساعاتي هذا الشهر"
+    },
+    "teachToday": {
+      "title": "حصصي اليوم",
+      "desc": "البدء والمناداة ورمز QR"
+    },
+    "availability": {
+      "title": "أوقات توفري",
+      "desc": "الأسبوع النموذجي والغيابات"
+    },
+    "checkin": {
+      "title": "أنا حاضر",
+      "desc": "امسح رمز QR أو أدخل الرمز"
+    },
+    "continueLearning": {
+      "title": "مواصلة التكوين",
+      "desc": "استأنف من حيث توقفت"
+    },
+    "certificates": {
+      "title": "شهاداتي",
+      "desc": "تنزيل وطباعة"
+    },
+    "assistant": {
+      "title": "المساعد",
+      "desc": "فوارق ونقاط للتحقق"
+    },
+    "executive": {
+      "title": "رؤية الإدارة",
+      "desc": "مؤشرات موحّدة"
+    },
+    "siteDashboard": {
+      "title": "لوحة القيادة",
+      "desc": "مؤشرات الموقع"
+    },
+    "reports": {
+      "title": "التقارير",
+      "desc": "تصدير وطباعة"
+    },
+    "newSite": {
+      "title": "موقع جديد",
+      "desc": "إضافة مؤسسة"
+    },
+    "users": {
+      "title": "الحسابات",
+      "desc": "إنشاء أو إدارة صلاحية"
+    },
+    "simulator": {
+      "title": "المحاكي",
+      "desc": "إرسال إشعار تجريبي"
+    },
+    "clientRequests": {
+      "title": "طلباتي",
+      "desc": "متابعة تكويناتكم"
+    }
+  }
+}

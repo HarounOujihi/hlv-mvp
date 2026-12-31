@@ -1,0 +1,140 @@
+{
+  "role": {
+    "group_admin": "مسؤول المجموعة",
+    "executive": "الإدارة العامة",
+    "site_manager": "مسؤول الموقع",
+    "hr_manager": "مسؤول الموارد البشرية",
+    "training_manager": "مسؤول التكوين",
+    "finance_manager": "المسؤول المالي",
+    "employee": "موظف",
+    "trainer": "مكوّن",
+    "learner": "متكوّن",
+    "company_contact": "ممثل المؤسسة"
+  },
+  "family": {
+    "direction": "الإدارة",
+    "admin": "الإشراف",
+    "sites": "المواقع",
+    "hr_training": "الموارد البشرية والتكوين",
+    "finance": "المالية",
+    "trainers": "المكوّنون",
+    "employees": "الموظفون",
+    "learners": "المتكوّنون",
+    "clients": "حرفاء المؤسسات"
+  },
+  "domain": { "org": "التنظيم", "hr": "الموارد البشرية", "training": "التكوين", "finance": "المالية", "reporting": "القيادة" },
+  "siteStatus": { "active": "نشط", "inactive": "غير نشط" },
+  "activity": {
+    "formation_pro": "التكوين المهني",
+    "formation_initiale": "التكوين الأساسي",
+    "b2b": "المؤسسات (B2B)",
+    "restauration": "المطعم",
+    "evenementiel": "التظاهرات"
+  },
+  "departmentKind": {
+    "direction": "الإدارة",
+    "rh": "الموارد البشرية",
+    "formation": "التكوين",
+    "administration": "الشؤون الإدارية",
+    "restauration": "المطعم",
+    "evenementiel": "التظاهرات",
+    "technique": "المصلحة الفنية",
+    "pedagogie": "التكوين الأساسي",
+    "autre": "أخرى"
+  },
+  "contractType": { "cdi": "عقد غير محدد المدة", "cdd": "عقد محدد المدة", "sivp": "عقد تربص (SIVP)", "karama": "برنامج كرامة", "stage": "تربص", "freelance": "مستقل" },
+  "employeeStatus": { "active": "نشط", "on_leave": "في عطلة", "suspended": "موقوف", "left": "غادر" },
+  "gender": { "f": "أنثى", "m": "ذكر" },
+  "anomaly": {
+    "missing_in": "تسجيل دخول ناقص",
+    "missing_out": "تسجيل خروج ناقص",
+    "late": "تأخير",
+    "early_leave": "مغادرة مبكرة",
+    "overtime": "ساعات إضافية",
+    "unexpected_presence": "حضور غير متوقع",
+    "absent_unjustified": "غياب غير مبرر"
+  },
+  "timeStatus": { "ok": "مطابق", "anomaly": "خلل", "corrected": "مُصحَّح", "justified": "مبرَّر" },
+  "timeSource": { "badge": "شارة", "manual": "إدخال يدوي", "import": "استيراد" },
+  "leaveStatus": {
+    "draft": "مسودة",
+    "submitted": "مُرسَل",
+    "manager_approved": "موافقة الموقع",
+    "approved": "مقبول",
+    "rejected": "مرفوض",
+    "cancelled": "ملغى"
+  },
+  "payrollStatus": {
+    "open": "مفتوحة",
+    "site_checked": "مراقبة من الموقع",
+    "hr_validated": "معتمدة من الموارد البشرية",
+    "sent_to_payroll": "محالة إلى الأجور",
+    "archived": "مؤرشفة"
+  },
+  "payrollLineStatus": { "draft": "مسودة", "checked": "مراقب", "validated": "معتمد" },
+  "approvalDecision": { "pending": "في الانتظار", "approved": "موافق عليه", "rejected": "مرفوض" },
+  "correctionStatus": { "pending": "في الانتظار", "approved": "مقبول", "rejected": "مرفوض" },
+  "modality": { "presentiel": "حضوري", "distanciel": "عن بعد", "hybride": "مختلط" },
+  "courseStatus": { "draft": "مسودة", "published": "منشور", "archived": "مؤرشف" },
+  "level": { "debutant": "مبتدئ", "intermediaire": "متوسط", "avance": "متقدم" },
+  "courseActivity": { "formation_pro": "تكوين مهني", "formation_initiale": "تكوين أساسي", "b2b": "مؤسسات" },
+  "lessonType": {
+    "video": "فيديو",
+    "pdf": "وثيقة PDF",
+    "article": "مقال",
+    "quiz": "اختبار",
+    "assignment": "واجب",
+    "live": "قسم افتراضي",
+    "in_person": "حضوري"
+  },
+  "sessionStatus": {
+    "draft": "مسودة",
+    "planned": "مبرمجة",
+    "open": "التسجيل مفتوح",
+    "full": "مكتملة",
+    "ongoing": "جارية",
+    "completed": "منتهية",
+    "closed": "مغلقة",
+    "cancelled": "ملغاة"
+  },
+  "slotStatus": { "scheduled": "مبرمجة", "in_progress": "جارية", "done": "منجزة", "cancelled": "ملغاة" },
+  "enrollmentStatus": {
+    "pending": "في الانتظار",
+    "validated": "مقبول",
+    "waitlisted": "قائمة الانتظار",
+    "cancelled": "ملغى",
+    "in_progress": "جارٍ",
+    "completed": "ناجح",
+    "failed": "غير ناجح",
+    "no_show": "غائب"
+  },
+  "enrollmentSource": { "online": "عبر الإنترنت", "admin": "الإدارة", "b2b": "مؤسسة", "import": "استيراد" },
+  "attendanceStatus": { "present": "حاضر", "late": "متأخر", "absent": "غائب", "excused": "غياب مبرر" },
+  "attendanceMethod": { "manual": "مناداة", "qr": "رمز QR", "code": "رمز" },
+  "certificateStatus": { "issued": "مُسلَّمة", "revoked": "ملغاة" },
+  "b2bStatus": {
+    "new": "جديد",
+    "qualifying": "دراسة الطلب",
+    "proposal_sent": "تم إرسال العرض",
+    "accepted": "مقبول",
+    "scheduled": "مبرمج",
+    "in_delivery": "قيد الإنجاز",
+    "delivered": "منجز",
+    "closed": "مغلق",
+    "lost": "خاسر"
+  },
+  "b2bLocation": { "on_site_hlv": "في مقراتنا", "client_premises": "لدى الحريف", "online": "عن بعد" },
+  "learnerKind": { "individual": "فرد", "b2b": "مؤسسة", "initial": "تكوين أساسي" },
+  "trainerType": { "internal": "داخلي", "external": "خارجي" },
+  "roomKind": {
+    "classroom": "قاعة درس",
+    "kitchen": "مطبخ",
+    "restaurant": "مطعم تطبيقي",
+    "lab": "مخبر",
+    "meeting": "قاعة اجتماعات",
+    "virtual": "قسم افتراضي"
+  },
+  "severity": { "info": "معلومة", "warning": "تنبيه", "critical": "حرج" },
+  "kpiUnit": { "count": "عدد", "pct": "%", "hours": "ساعات", "tnd": "د.ت", "days": "أيام", "score": "نقطة" },
+  "frequency": { "realtime": "آني", "daily": "يومي", "monthly": "شهري" }
+}

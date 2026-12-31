@@ -1,0 +1,201 @@
+{
+  "groups": {
+    "steering": "Steering",
+    "training": "Training",
+    "hr": "Human resources",
+    "teach": "Trainer space",
+    "learn": "My learning",
+    "client": "Company space",
+    "me": "My space",
+    "admin": "Administration"
+  },
+  "items": {
+    "dashboardExecutive": "Executive dashboard",
+    "dashboardSite": "Site dashboard",
+    "dashboardHr": "HR dashboard",
+    "dashboardTraining": "Training dashboard",
+    "reports": "Reports",
+    "assistant": "Assistant",
+    "finance": "Finance",
+    "sessions": "Sessions",
+    "planning": "Planning",
+    "catalog": "Catalog",
+    "conflicts": "Conflicts",
+    "learners": "Learners",
+    "trainers": "Trainers",
+    "b2b": "B2B requests",
+    "companies": "Companies",
+    "employees": "Staff",
+    "time": "Time clock",
+    "leave": "Leave",
+    "payroll": "Payroll",
+    "teachToday": "Today",
+    "teachSessions": "My sessions",
+    "teachPlanning": "My schedule",
+    "teachAvailability": "Availability",
+    "teachActivity": "My activity",
+    "learnHome": "Home",
+    "learnCourses": "My courses",
+    "learnPlanning": "My schedule",
+    "learnCatalog": "Catalog",
+    "learnCertificates": "Certificates",
+    "clientHome": "Home",
+    "clientRequests": "Requests",
+    "clientSessions": "Sessions",
+    "clientLearners": "Employees",
+    "news": "News",
+    "me": "My profile",
+    "myLeave": "My leave",
+    "myTime": "My time",
+    "validations": "Approvals",
+    "notifications": "Notifications",
+    "myAccess": "My access",
+    "sites": "Sites",
+    "users": "Accounts",
+    "audit": "Audit log",
+    "settings": "Settings",
+    "accessMatrix": "Access matrix",
+    "notifySimulator": "Notification simulator"
+  },
+  "short": {
+    "dashboardExecutive": "Home",
+    "dashboardSite": "Home",
+    "dashboardHr": "Home",
+    "dashboardTraining": "Home",
+    "teachToday": "Today",
+    "learnHome": "Home",
+    "clientHome": "Home",
+    "teachSessions": "Sessions",
+    "teachPlanning": "Schedule",
+    "teachAvailability": "Availability",
+    "learnCourses": "Courses",
+    "learnPlanning": "Schedule",
+    "learnCertificates": "Certificates",
+    "myLeave": "Leave",
+    "myTime": "Time",
+    "news": "News",
+    "me": "Profile",
+    "notifications": "Alerts",
+    "clientRequests": "Requests",
+    "clientSessions": "Sessions",
+    "clientLearners": "Team",
+    "reports": "Reports",
+    "assistant": "Assistant",
+    "sites": "Sites",
+    "users": "Accounts",
+    "audit": "Audit",
+    "settings": "Settings",
+    "sessions": "Sessions",
+    "planning": "Planning",
+    "catalog": "Catalog",
+    "employees": "Staff",
+    "time": "Time",
+    "leave": "Leave",
+    "payroll": "Payroll",
+    "validations": "Approvals"
+  },
+  "home": "Home",
+  "more": "More",
+  "menu": "Menu",
+  "openMenu": "Open menu",
+  "collapse": "Collapse",
+  "expand": "Expand",
+  "skipToContent": "Skip to content",
+  "quick": {
+    "title": "Quick access",
+    "subtitle": "Your most useful shortcuts",
+    "open": "Open quick access",
+    "publishNews": {
+      "title": "Post an announcement",
+      "desc": "Inform targeted teams"
+    },
+    "news": {
+      "title": "News",
+      "desc": "Latest group announcements"
+    },
+    "newSession": {
+      "title": "New session",
+      "desc": "Schedule a training"
+    },
+    "planning": {
+      "title": "Planning",
+      "desc": "Sessions, rooms and trainers"
+    },
+    "conflicts": {
+      "title": "Conflicts",
+      "desc": "Overlaps to resolve"
+    },
+    "validations": {
+      "title": "Approvals",
+      "desc": "Requests waiting for you"
+    },
+    "timeToday": {
+      "title": "Today's time clock",
+      "desc": "Attendance and anomalies"
+    },
+    "leaveInbox": {
+      "title": "Leave to approve",
+      "desc": "Requests and calendar"
+    },
+    "requestLeave": {
+      "title": "Request leave",
+      "desc": "Balance and new request"
+    },
+    "myTime": {
+      "title": "My time",
+      "desc": "My hours this month"
+    },
+    "teachToday": {
+      "title": "Today's sessions",
+      "desc": "Start, roll call, QR"
+    },
+    "availability": {
+      "title": "My availability",
+      "desc": "Weekly template and absences"
+    },
+    "checkin": {
+      "title": "I'm here",
+      "desc": "Scan the QR or type the code"
+    },
+    "continueLearning": {
+      "title": "Continue learning",
+      "desc": "Pick up where you left off"
+    },
+    "certificates": {
+      "title": "My certificates",
+      "desc": "Download and print"
+    },
+    "assistant": {
+      "title": "Assistant",
+      "desc": "Gaps and points to check"
+    },
+    "executive": {
+      "title": "Executive view",
+      "desc": "Consolidated indicators"
+    },
+    "siteDashboard": {
+      "title": "Dashboard",
+      "desc": "Site indicators"
+    },
+    "reports": {
+      "title": "Reports",
+      "desc": "Export and print"
+    },
+    "newSite": {
+      "title": "New site",
+      "desc": "Add an establishment"
+    },
+    "users": {
+      "title": "Accounts",
+      "desc": "Create or manage access"
+    },
+    "simulator": {
+      "title": "Simulator",
+      "desc": "Send a demo notification"
+    },
+    "clientRequests": {
+      "title": "My requests",
+      "desc": "Track your trainings"
+    }
+  }
+}

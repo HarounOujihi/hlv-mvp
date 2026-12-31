@@ -1,0 +1,29 @@
+{
+  "notif": {
+    "announcementTitle": "إعلان جديد · {author}",
+    "announcementUrgentTitle": "إعلان عاجل · {author}",
+    "announcementBody": "{title}",
+    "slotReminderTitle": "حصة على الساعة {time} — يجب تسجيل الحضور",
+    "slotReminderBody": "{course} · {room}",
+    "leaveStaleTitle": "طلب عطلة في الانتظار منذ أكثر من 48 ساعة",
+    "leaveStaleBody": "{employee} · من {from} إلى {to}",
+    "customTitle": "{text}",
+    "customBody": "{text}"
+  },
+  "center": {
+    "open": "فتح",
+    "newCount": "{n, plural, zero {لا إشعارات جديدة} one {إشعار جديد} two {إشعاران جديدان} few {# إشعارات جديدة} many {# إشعارًا جديدًا} other {# إشعار جديد}}"
+  },
+  "system": {
+    "title": "إشعارات النظام",
+    "description": "تلقَّ تنبيهًا من المتصفح أو الهاتف حتى عندما يكون التطبيق في الخلفية.",
+    "enabled": "مفعّلة على هذا الجهاز",
+    "denied": "رفض المتصفح الإذن. غيّر إعدادات الموقع للسماح بذلك.",
+    "unsupported": "هذا المتصفح لا يدعم إشعارات النظام.",
+    "enable": "تفعيل",
+    "disable": "تعطيل",
+    "test": "إرسال إشعار تجريبي",
+    "testTitle": "تم تفعيل الإشعارات",
+    "testBody": "ستتلقى تنبيهات HLV على هذا الجهاز."
+  }
+}

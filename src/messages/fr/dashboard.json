@@ -1,0 +1,240 @@
+{
+  "noScope": "Aucun site dans votre périmètre pour ce tableau de bord.",
+  "dataAsOf": "Données au {date}",
+  "footnote": "Indicateurs calculés en direct sur les données de votre périmètre. Les totaux suivent les règles d'agrégation de chaque indicateur (somme, Σ numérateurs / Σ dénominateurs, union).",
+  "kpi": {
+    "hr": {
+      "headcount": "Effectif actif",
+      "absence_rate": "Taux d'absence",
+      "presence_rate": "Taux de présence",
+      "leave_days": "Jours de congé pris",
+      "overtime_hours": "Heures supplémentaires",
+      "open_anomalies": "Anomalies de pointage ouvertes",
+      "payroll_cost_validated": "Coût de paie validé (indicatif)"
+    },
+    "trn": {
+      "sessions_planned": "Sessions prévues",
+      "sessions_delivered": "Sessions réalisées",
+      "fill_rate": "Taux de remplissage",
+      "attendance_rate": "Taux d'assiduité",
+      "completion_rate": "Taux de réussite",
+      "learners_trained": "Apprenants formés",
+      "training_hours": "Heures de formation dispensées",
+      "cancellations": "Annulations",
+      "b2b_sessions": "Formations B2B",
+      "b2b_pipeline": "Pipeline B2B",
+      "satisfaction": "Satisfaction",
+      "lms_progress": "Progression moyenne LMS",
+      "trainer_cost": "Coût formateurs externes (indicatif)"
+    }
+  },
+  "formula": {
+    "hr": {
+      "headcount": "Nombre de collaborateurs actifs à la fin de la période.",
+      "absence_rate": "Heures d'absence (congés inclus) / heures prévues, sur les jours dont le pointage est disponible.",
+      "presence_rate": "Heures travaillées dans l'horaire prévu / heures prévues, sur les jours dont le pointage est disponible.",
+      "leave_days": "Somme des jours de congé approuvés compris dans la période.",
+      "overtime_hours": "Somme des heures effectuées au-delà de l'horaire prévu.",
+      "open_anomalies": "Nombre de pointages en anomalie non traitée.",
+      "payroll_cost_validated": "Somme des coûts indicatifs des lignes de paie des périodes validées RH."
+    },
+    "trn": {
+      "sessions_planned": "Sessions non annulées ayant au moins une séance dans la période.",
+      "sessions_delivered": "Sessions terminées ou clôturées dont la fin tombe dans la période.",
+      "fill_rate": "Inscriptions validées / places offertes, pour les sessions démarrant dans la période.",
+      "attendance_rate": "(Présents + retards) / présences saisies sur les séances réalisées.",
+      "completion_rate": "Inscriptions réussies / (réussies + non validées).",
+      "learners_trained": "Apprenants distincts ayant réussi une session terminée dans la période.",
+      "training_hours": "Somme des durées des séances réalisées.",
+      "cancellations": "Sessions annulées + séances annulées.",
+      "b2b_sessions": "Sessions liées à une entreprise et actives dans la période.",
+      "b2b_pipeline": "Demandes B2B ouvertes (montant estimé en complément).",
+      "satisfaction": "Moyenne de la note globale des évaluations reçues.",
+      "lms_progress": "Moyenne de la progression des inscriptions en cours.",
+      "trainer_cost": "Heures réalisées par les formateurs externes × taux horaire."
+    }
+  },
+  "aggregation": {
+    "sum": "Somme des sites",
+    "ratio": "Σ numérateurs / Σ dénominateurs",
+    "distinct": "Union des sites (sans doublon)"
+  },
+  "info": {
+    "frequency": "Fréquence",
+    "owner": "Responsable",
+    "aggregation": "Consolidation"
+  },
+  "missing": {
+    "timeImport": "{site} : {n, plural, one {# jour sans pointage} other {# jours sans pointage}} ({dates})",
+    "attendance": "{site} : {n, plural, one {# séance sans présence saisie} other {# séances sans présence saisie}}",
+    "payroll": "{site} : paie non validée ({months})",
+    "noData": "Aucune donnée sur la période"
+  },
+  "card": {
+    "vsPrevious": "vs {value}",
+    "target": "Objectif {value}",
+    "incomplete": "Données incomplètes : valeur calculée sur les données disponibles"
+  },
+  "period": {
+    "range": "Du {from} au {to}"
+  },
+  "activity": {
+    "label": "Activité",
+    "all": "Toutes activités",
+    "hrUnaffected": "Non concerné par le filtre d'activité",
+    "matrixNote": "Filtre « {activity} » : les indicateurs RH ne sont pas concernés et les objectifs ne s'appliquent pas aux indicateurs formation filtrés."
+  },
+  "executive": {
+    "eyebrow": "Pilotage groupe",
+    "title": "Tableau de bord de direction",
+    "synthesis": "Synthèse",
+    "synthesisHint": "Valeur, évolution vs période précédente, objectif et tendance sur 6 mois."
+  },
+  "completeness": {
+    "title": "Données de pointage complètes à {pct}"
+  },
+  "compare": {
+    "title": "Comparaison des sites",
+    "hint": "Touchez un site pour ouvrir son tableau de bord.",
+    "kpi": "Indicateur"
+  },
+  "matrix": {
+    "title": "Tous les indicateurs par site",
+    "hint": "La colonne Total est consolidée selon la règle de chaque indicateur.",
+    "kpi": "Indicateur"
+  },
+  "trends": {
+    "title": "Tendances sur 6 mois",
+    "hint": "Par site, mois par mois."
+  },
+  "alerts": {
+    "title": "Alertes",
+    "hint": "Seuils dépassés et constats de l'assistant.",
+    "none": "Aucune alerte sur la période",
+    "crit": "Seuil critique dépassé : {value}",
+    "warn": "Seuil de vigilance atteint : {value}"
+  },
+  "b2b": {
+    "title": "Activité B2B",
+    "amount": "Pipeline ouvert : {amount}",
+    "won": "{n, plural, one {# réalisée} other {# réalisées}}",
+    "lost": "{n, plural, one {# perdue} other {# perdues}}",
+    "open": "Voir les demandes"
+  },
+  "site": {
+    "thisMonth": "Ce mois",
+    "lastMonth": "Mois dernier",
+    "inactive": "Site inactif — historique conservé",
+    "today": "Aujourd'hui · {date}",
+    "slotsToday": "Séances du jour",
+    "slotsMarked": "{n} sur {total} avec présence saisie",
+    "presentToday": "Collaborateurs présents",
+    "pendingApprovals": "Validations en attente",
+    "approvalsDetail": "Congés {leave} · Corrections {corrections} · Inscriptions {enrollments}",
+    "slotsTitle": "Séances d'aujourd'hui",
+    "noSlots": "Aucune séance aujourd'hui sur ce site",
+    "attendanceTaken": "{n} présents sur {total}",
+    "attendanceMissing": "Présence à saisir",
+    "attendanceLater": "À venir",
+    "ongoingTitle": "Sessions en cours",
+    "noOngoing": "Aucune session en cours",
+    "learners": "{n, plural, =0 {aucun apprenant} one {# apprenant} other {# apprenants}}",
+    "progress": "Avancement",
+    "attendance": "Assiduité",
+    "enrolTitle": "Inscriptions",
+    "enrolHint": "Sessions à venir : remplissage et minimum de participants.",
+    "noUpcoming": "Aucune session à venir",
+    "seats": "{n}/{capacity} places",
+    "underMin": "Sous le minimum ({min})",
+    "presenceTitle": "Présence · {period}",
+    "costsTitle": "Charges & écarts",
+    "costsHint": "Coûts indicatifs, non comptables, comparés à la période précédente.",
+    "targetsTitle": "Comparaison aux objectifs",
+    "targetsHint": "Chaque indicateur face à son objectif mensuel et à la période précédente.",
+    "noTarget": "Pas d'objectif",
+    "openValidations": "{n, plural, one {# validation en attente} other {# validations en attente}}"
+  },
+  "reports": {
+    "title": "Rapports",
+    "subtitle": "Aperçu, impression A4 et export CSV, toujours limités à votre périmètre.",
+    "open": "Ouvrir le rapport",
+    "noScope": "Aucun site dans votre périmètre pour ce rapport.",
+    "eyebrow": "HLV · Rapport",
+    "exported": "{n, plural, one {# ligne exportée} other {# lignes exportées}}",
+    "groupBy": "Regrouper par",
+    "external": {
+      "session_report": {
+        "title": "Rapport de session",
+        "description": "Présences, progression, résultats et évaluations d'une session.",
+        "cta": "Choisir une session, puis l'onglet « Rapport »"
+      },
+      "payroll_variables": {
+        "title": "État des variables de paie",
+        "description": "Variables mensuelles par collaborateur et contrôle avant transmission à la paie.",
+        "cta": "Ouvrir les périodes de paie"
+      }
+    },
+    "types": {
+      "site_monthly": {
+        "title": "Rapport mensuel site",
+        "description": "Tous les indicateurs du mois, comparés au mois précédent et aux objectifs, avec le détail des sessions."
+      },
+      "training": {
+        "title": "Rapport formation",
+        "description": "Heures, remplissage, assiduité et satisfaction par session, formateur ou activité."
+      },
+      "hr_monthly": {
+        "title": "Rapport RH mensuel",
+        "description": "Effectif, absences, heures supplémentaires et anomalies, par service."
+      },
+      "b2b_pipeline": {
+        "title": "Pipeline B2B",
+        "description": "Demandes entreprises par statut avec les montants estimés."
+      }
+    },
+    "sections": {
+      "kpis": "Indicateurs",
+      "departments": "Par service",
+      "training": "Activité de formation"
+    },
+    "cols": {
+      "kpi": "Indicateur",
+      "department": "Service",
+      "company": "Entreprise",
+      "headcount": "Participants",
+      "amount": "Montant estimé",
+      "created": "Créée le",
+      "courses": "Formations",
+      "sessions": "Sessions"
+    },
+    "groups": {
+      "session": "Session",
+      "trainer": "Formateur",
+      "activity": "Activité"
+    },
+    "footer": {
+      "generatedAt": "Généré le",
+      "generatedBy": "Par",
+      "scope": "Périmètre",
+      "filters": "Filtres",
+      "completeness": "Complétude des données",
+      "complete": "Données complètes pour la période.",
+      "definitions": "Définitions des indicateurs utilisés",
+      "disclaimer": "Coûts indicatifs, non comptables. Document généré par la plateforme HLV."
+    }
+  },
+  "finance": {
+    "title": "Budget & réalisé",
+    "subtitle": "Lignes budgétaires par site et par mois, en lecture seule.",
+    "banner": "Démo — non comptable",
+    "bannerHint": "Montants de démonstration. La comptabilité officielle et le rapprochement bancaire restent hors de l'application.",
+    "empty": "Aucune ligne budgétaire dans votre périmètre",
+    "planned": "Budget",
+    "actual": "Réalisé",
+    "variance": "Écart",
+    "byMonth": "Budget et réalisé par mois",
+    "byCategory": "Par catégorie",
+    "category": "Catégorie",
+    "scopeNote": "Périmètre : {sites}"
+  }
+}

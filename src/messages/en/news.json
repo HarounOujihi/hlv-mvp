@@ -1,0 +1,264 @@
+{
+  "title": "News",
+  "subtitle": "Announcements, events and life across the HLV group",
+  "category": {
+    "info": "Info",
+    "event": "Event",
+    "hr": "HR",
+    "training": "Training",
+    "urgent": "Urgent",
+    "celebration": "Celebration"
+  },
+  "priority": {
+    "normal": "Normal",
+    "important": "Important"
+  },
+  "status": {
+    "draft": "Draft",
+    "scheduled": "Scheduled",
+    "published": "Published",
+    "archived": "Archived",
+    "expired": "Expired"
+  },
+  "reaction": {
+    "like": "Like",
+    "celebrate": "Bravo",
+    "thanks": "Thanks"
+  },
+  "card": {
+    "allGroup": "Whole group",
+    "unread": "Unread",
+    "pinned": "Pinned",
+    "important": "Important",
+    "ack": "I have read and understood",
+    "acked": "Read and understood",
+    "ackRequired": "Read confirmation requested",
+    "readMore": "Read more",
+    "addToCalendar": "Add to calendar",
+    "allDay": "All day",
+    "scheduledFor": "Scheduled for {date}",
+    "expiresAt": "Visible until {date}",
+    "reactionsLabel": "Reactions"
+  },
+  "feed": {
+    "tabFeed": "News feed",
+    "tabMine": "My posts",
+    "unread": "Unread",
+    "searchPlaceholder": "Search announcements…",
+    "highlights": "Highlights",
+    "compose": "Post an announcement",
+    "empty": "No announcements yet",
+    "emptyHint": "Announcements from management and your site will appear here.",
+    "allRead": "You're all caught up",
+    "allReadHint": "Every announcement has been read.",
+    "mineEmpty": "You haven't posted anything yet",
+    "mineEmptyHint": "Write an announcement to inform your teams, learners or trainers.",
+    "upcoming": "Upcoming events",
+    "noUpcoming": "No upcoming events",
+    "myStats": "My activity",
+    "statUnread": "Unread",
+    "statToAck": "To confirm",
+    "statPublished": "Published",
+    "statReadRate": "Average read rate",
+    "toAck": "Read confirmation pending"
+  },
+  "detail": {
+    "eyebrow": "Announcement",
+    "audience": "Audience",
+    "allRoles": "All profiles",
+    "departments": "Departments",
+    "publishedAt": "Published on",
+    "author": "Author",
+    "statsTitle": "Reach statistics",
+    "statsHint": "Visible to the author and managers in scope.",
+    "recipients": "Recipients",
+    "readRate": "Read",
+    "ackRate": "Confirmed",
+    "readOf": "{read} of {total}",
+    "notAcked": "Not yet confirmed ({n})",
+    "notRead": "Not yet read ({n})",
+    "allAcked": "All recipients have confirmed reading.",
+    "allReadDone": "All recipients have read the announcement.",
+    "reactions": "Reactions",
+    "noReactions": "No reactions yet",
+    "edit": "Edit",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "archive": "Archive",
+    "archiveTitle": "Archive this announcement?",
+    "archiveBody": "It will disappear from every recipient's feed. Statistics remain available.",
+    "archived": "Announcement archived",
+    "pinnedToast": "Announcement pinned to the top of the feed",
+    "unpinnedToast": "Announcement unpinned",
+    "notLive": "This announcement is not visible in the feed ({status})."
+  },
+  "compose": {
+    "titleNew": "New announcement",
+    "titleEdit": "Edit announcement",
+    "subtitle": "Write, target and publish in seconds.",
+    "steps": {
+      "content": "Content",
+      "audience": "Audience",
+      "publish": "Publishing"
+    },
+    "fields": {
+      "title": "Title",
+      "body": "Message",
+      "bodyHint": "Markdown supported: **bold**, *italic*, “-” lists, [text](url) links.",
+      "category": "Category",
+      "priority": "Priority",
+      "pinned": "Pin to the top of the feed",
+      "pinnedHint": "Stays visible in “Highlights”.",
+      "requireAck": "Request a read confirmation",
+      "requireAckHint": "“I have read and understood” button with confirmation tracking.",
+      "event": "This is an event",
+      "eventHint": "Date, times and place, with add-to-calendar.",
+      "eventDate": "Date",
+      "eventStart": "Start",
+      "eventEnd": "End",
+      "eventLocation": "Place",
+      "expiry": "Expiry date",
+      "expiryHint": "The announcement leaves the feed after this date.",
+      "expiresDate": "Date",
+      "expiresTime": "Time"
+    },
+    "audience": {
+      "sites": "Sites",
+      "allGroup": "Whole group",
+      "roles": "Profiles",
+      "allRoles": "All profiles",
+      "departments": "Departments (optional)",
+      "departmentsHint": "Restrict to staff of these departments.",
+      "recipients": "{n, plural, =0 {No recipients} one {# recipient} other {# recipients}}",
+      "recipientsHint": "Live count: active accounts matching the sites, profiles and departments.",
+      "seeList": "See list",
+      "listTitle": "Recipients",
+      "scopeHint": "You can target the sites within your publishing scope."
+    },
+    "publish": {
+      "mode": "When to publish?",
+      "now": "Now",
+      "schedule": "Schedule",
+      "draft": "Draft",
+      "update": "Update",
+      "scheduleDate": "Date",
+      "scheduleTime": "Time",
+      "scheduleHint": "Based on the demo clock (currently {now}).",
+      "updateHint": "The announcement is already published: changes are visible immediately, without a new notification.",
+      "draftHint": "Saved without being sent; you can publish it later.",
+      "nowHint": "Every recipient gets a notification immediately."
+    },
+    "preview": "Preview",
+    "previewEmptyTitle": "Your announcement title",
+    "previewEmptyBody": "The message will appear here…",
+    "submit": {
+      "now": "Publish now",
+      "schedule": "Schedule",
+      "draft": "Save draft",
+      "update": "Save changes"
+    },
+    "toast": {
+      "published": "Announcement published · {n, plural, =0 {no recipients} one {# recipient notified} other {# recipients notified}}",
+      "scheduled": "Announcement scheduled for {date}",
+      "draft": "Draft saved",
+      "updated": "Announcement updated",
+      "forbidden": "Action refused: outside your scope."
+    },
+    "errors": {
+      "title": "The French title is required.",
+      "body": "The French message is required.",
+      "sites": "Choose at least one site.",
+      "roles": "Choose at least one profile.",
+      "scope": "This audience exceeds your publishing scope.",
+      "event": "Enter the event date and place.",
+      "eventTime": "The end time must be after the start time.",
+      "schedule": "Choose a future date and time.",
+      "expiry": "The expiry date must be in the future."
+    }
+  },
+  "sim": {
+    "title": "Notification simulator",
+    "subtitle": "Fire real notifications to show live alerts.",
+    "target": {
+      "title": "Recipients",
+      "user": "One account",
+      "role": "A profile",
+      "site": "A site",
+      "all": "Everyone",
+      "account": "Test account",
+      "roleLabel": "Profile",
+      "siteLabel": "Site",
+      "count": "{n, plural, =0 {No recipients} one {# recipient} other {# recipients}}"
+    },
+    "template": {
+      "title": "Template",
+      "custom": "Custom",
+      "customHint": "Free text in three languages"
+    },
+    "templates": {
+      "leaveSubmitted": "Leave request submitted",
+      "leaveApproved": "Leave approved",
+      "slotReminder": "Session reminder",
+      "lowFill": "Low-fill session",
+      "certificateIssued": "Certificate issued",
+      "payrollValidated": "Payroll step",
+      "b2bRequest": "B2B request",
+      "kpiAlert": "KPI alert",
+      "custom": "Custom"
+    },
+    "custom": {
+      "title": "Title",
+      "body": "Message",
+      "link": "Link (optional)",
+      "severity": "Severity"
+    },
+    "delay": {
+      "title": "Delay",
+      "now": "Immediate",
+      "s10": "+10 s",
+      "s30": "+30 s"
+    },
+    "send": "Send",
+    "sent": "Notification sent · {n, plural, =0 {no recipients} one {# recipient} other {# recipients}}",
+    "queued": "Sending in {s} s",
+    "noRecipients": "No active account matches this target.",
+    "customRequired": "The French title is required.",
+    "quick": {
+      "title": "Quick announcement",
+      "description": "Instantly publishes an announcement in the feed and notifies the whole audience.",
+      "titleField": "Title",
+      "bodyField": "Message",
+      "category": "Category",
+      "sites": "Audience",
+      "pinned": "Pin",
+      "send": "Publish announcement",
+      "done": "Announcement published",
+      "open": "View"
+    },
+    "scenario": {
+      "title": "Replay the demo scenario",
+      "description": "A sequence of about 60 seconds of live notifications on your account.",
+      "run": "Start the scenario",
+      "running": "Scenario running…",
+      "restart": "Restart",
+      "started": "Scenario started: keep this tab open.",
+      "done": "Scenario complete",
+      "steps": {
+        "announce": "Welcome announcement",
+        "leave": "Leave approved",
+        "slot": "Session reminder",
+        "certificate": "Certificate issued",
+        "kpi": "KPI alert",
+        "urgent": "Urgent Hammamet announcement"
+      }
+    },
+    "help": {
+      "title": "Console commands",
+      "description": "Open the browser console (F12) and use the window.hlvDemo object:",
+      "notify": "Notify an account, a profile, a site or everyone",
+      "announce": "Publish an announcement",
+      "scenario": "Start the 60 s scenario",
+      "tip": "Tip: open a second tab signed in with another account to see alerts pop up live."
+    }
+  }
+}

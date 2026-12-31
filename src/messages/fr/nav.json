@@ -1,0 +1,201 @@
+{
+  "groups": {
+    "steering": "Pilotage",
+    "training": "Formation",
+    "hr": "Ressources humaines",
+    "teach": "Espace formateur",
+    "learn": "Mon apprentissage",
+    "client": "Espace entreprise",
+    "me": "Mon espace",
+    "admin": "Administration"
+  },
+  "items": {
+    "dashboardExecutive": "Tableau de bord direction",
+    "dashboardSite": "Tableau de bord site",
+    "dashboardHr": "Tableau de bord RH",
+    "dashboardTraining": "Tableau de bord formation",
+    "reports": "Rapports",
+    "assistant": "Assistant",
+    "finance": "Finance",
+    "sessions": "Sessions",
+    "planning": "Planning",
+    "catalog": "Catalogue",
+    "conflicts": "Conflits",
+    "learners": "Apprenants",
+    "trainers": "Formateurs",
+    "b2b": "Demandes B2B",
+    "companies": "Entreprises",
+    "employees": "Personnel",
+    "time": "Pointage",
+    "leave": "Congés",
+    "payroll": "Paie",
+    "teachToday": "Aujourd'hui",
+    "teachSessions": "Mes sessions",
+    "teachPlanning": "Mon planning",
+    "teachAvailability": "Disponibilités",
+    "teachActivity": "Mon activité",
+    "learnHome": "Accueil",
+    "learnCourses": "Mes formations",
+    "learnPlanning": "Mon planning",
+    "learnCatalog": "Catalogue",
+    "learnCertificates": "Attestations",
+    "clientHome": "Accueil",
+    "clientRequests": "Demandes",
+    "clientSessions": "Sessions",
+    "clientLearners": "Collaborateurs",
+    "news": "Actualités",
+    "me": "Mon profil",
+    "myLeave": "Mes congés",
+    "myTime": "Mon pointage",
+    "validations": "Validations",
+    "notifications": "Notifications",
+    "myAccess": "Mes accès",
+    "sites": "Sites",
+    "users": "Comptes",
+    "audit": "Journal",
+    "settings": "Paramètres",
+    "accessMatrix": "Matrice des accès",
+    "notifySimulator": "Simulateur de notifications"
+  },
+  "short": {
+    "dashboardExecutive": "Accueil",
+    "dashboardSite": "Accueil",
+    "dashboardHr": "Accueil",
+    "dashboardTraining": "Accueil",
+    "teachToday": "Aujourd'hui",
+    "learnHome": "Accueil",
+    "clientHome": "Accueil",
+    "teachSessions": "Sessions",
+    "teachPlanning": "Planning",
+    "teachAvailability": "Dispos",
+    "learnCourses": "Formations",
+    "learnPlanning": "Planning",
+    "learnCertificates": "Attestations",
+    "myLeave": "Congés",
+    "myTime": "Pointage",
+    "news": "Actus",
+    "me": "Profil",
+    "notifications": "Alertes",
+    "clientRequests": "Demandes",
+    "clientSessions": "Sessions",
+    "clientLearners": "Équipe",
+    "reports": "Rapports",
+    "assistant": "Assistant",
+    "sites": "Sites",
+    "users": "Comptes",
+    "audit": "Journal",
+    "settings": "Réglages",
+    "sessions": "Sessions",
+    "planning": "Planning",
+    "catalog": "Catalogue",
+    "employees": "Personnel",
+    "time": "Pointage",
+    "leave": "Congés",
+    "payroll": "Paie",
+    "validations": "Validations"
+  },
+  "home": "Accueil",
+  "more": "Plus",
+  "menu": "Menu",
+  "openMenu": "Ouvrir le menu",
+  "collapse": "Réduire",
+  "expand": "Déplier",
+  "skipToContent": "Aller au contenu",
+  "quick": {
+    "title": "Accès rapide",
+    "subtitle": "Vos raccourcis les plus utiles",
+    "open": "Ouvrir l'accès rapide",
+    "publishNews": {
+      "title": "Publier une annonce",
+      "desc": "Informer les équipes ciblées"
+    },
+    "news": {
+      "title": "Actualités",
+      "desc": "Dernières annonces du groupe"
+    },
+    "newSession": {
+      "title": "Nouvelle session",
+      "desc": "Planifier une formation"
+    },
+    "planning": {
+      "title": "Planning",
+      "desc": "Séances, salles et formateurs"
+    },
+    "conflicts": {
+      "title": "Conflits",
+      "desc": "Chevauchements à résoudre"
+    },
+    "validations": {
+      "title": "Validations",
+      "desc": "Demandes en attente de vous"
+    },
+    "timeToday": {
+      "title": "Pointage du jour",
+      "desc": "Présences et anomalies"
+    },
+    "leaveInbox": {
+      "title": "Congés à valider",
+      "desc": "Demandes et calendrier"
+    },
+    "requestLeave": {
+      "title": "Demander un congé",
+      "desc": "Solde et nouvelle demande"
+    },
+    "myTime": {
+      "title": "Mon pointage",
+      "desc": "Mes heures du mois"
+    },
+    "teachToday": {
+      "title": "Mes séances du jour",
+      "desc": "Démarrer, faire l'appel, QR"
+    },
+    "availability": {
+      "title": "Mes disponibilités",
+      "desc": "Semaine type et absences"
+    },
+    "checkin": {
+      "title": "Je suis présent(e)",
+      "desc": "Scanner le QR ou saisir le code"
+    },
+    "continueLearning": {
+      "title": "Continuer ma formation",
+      "desc": "Reprendre là où j'en étais"
+    },
+    "certificates": {
+      "title": "Mes attestations",
+      "desc": "Télécharger et imprimer"
+    },
+    "assistant": {
+      "title": "Assistant",
+      "desc": "Écarts et points à vérifier"
+    },
+    "executive": {
+      "title": "Vue direction",
+      "desc": "Indicateurs consolidés"
+    },
+    "siteDashboard": {
+      "title": "Tableau de bord",
+      "desc": "Indicateurs du site"
+    },
+    "reports": {
+      "title": "Rapports",
+      "desc": "Exporter et imprimer"
+    },
+    "newSite": {
+      "title": "Nouveau site",
+      "desc": "Ajouter un établissement"
+    },
+    "users": {
+      "title": "Comptes",
+      "desc": "Créer ou gérer un accès"
+    },
+    "simulator": {
+      "title": "Simulateur",
+      "desc": "Envoyer une notification de démo"
+    },
+    "clientRequests": {
+      "title": "Mes demandes",
+      "desc": "Suivre vos formations"
+    }
+  }
+}

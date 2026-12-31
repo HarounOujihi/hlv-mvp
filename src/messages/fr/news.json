@@ -1,0 +1,264 @@
+{
+  "title": "Actualités",
+  "subtitle": "Annonces, événements et vie du groupe HLV",
+  "category": {
+    "info": "Info",
+    "event": "Événement",
+    "hr": "RH",
+    "training": "Formation",
+    "urgent": "Urgent",
+    "celebration": "Célébration"
+  },
+  "priority": {
+    "normal": "Normale",
+    "important": "Importante"
+  },
+  "status": {
+    "draft": "Brouillon",
+    "scheduled": "Programmée",
+    "published": "Publiée",
+    "archived": "Archivée",
+    "expired": "Expirée"
+  },
+  "reaction": {
+    "like": "J'aime",
+    "celebrate": "Bravo",
+    "thanks": "Merci"
+  },
+  "card": {
+    "allGroup": "Tout le groupe",
+    "unread": "Non lu",
+    "pinned": "Épinglée",
+    "important": "Importante",
+    "ack": "J'ai lu et compris",
+    "acked": "Lu et compris",
+    "ackRequired": "Confirmation de lecture demandée",
+    "readMore": "Lire la suite",
+    "addToCalendar": "Ajouter au calendrier",
+    "allDay": "Toute la journée",
+    "scheduledFor": "Programmée pour le {date}",
+    "expiresAt": "Visible jusqu'au {date}",
+    "reactionsLabel": "Réactions"
+  },
+  "feed": {
+    "tabFeed": "Fil d'actualité",
+    "tabMine": "Mes publications",
+    "unread": "Non lus",
+    "searchPlaceholder": "Rechercher une annonce…",
+    "highlights": "À la une",
+    "compose": "Publier une annonce",
+    "empty": "Aucune annonce pour le moment",
+    "emptyHint": "Les annonces de la direction et de votre site apparaîtront ici.",
+    "allRead": "Vous êtes à jour",
+    "allReadHint": "Toutes les annonces ont été lues.",
+    "mineEmpty": "Vous n'avez encore rien publié",
+    "mineEmptyHint": "Rédigez une annonce pour informer vos équipes, apprenants ou formateurs.",
+    "upcoming": "Événements à venir",
+    "noUpcoming": "Aucun événement prévu",
+    "myStats": "Mon activité",
+    "statUnread": "Non lues",
+    "statToAck": "À confirmer",
+    "statPublished": "Publiées",
+    "statReadRate": "Taux de lecture moyen",
+    "toAck": "Lecture à confirmer"
+  },
+  "detail": {
+    "eyebrow": "Annonce",
+    "audience": "Audience",
+    "allRoles": "Tous les profils",
+    "departments": "Services",
+    "publishedAt": "Publiée le",
+    "author": "Auteur",
+    "statsTitle": "Statistiques de diffusion",
+    "statsHint": "Visible par l'auteur et les responsables du périmètre.",
+    "recipients": "Destinataires",
+    "readRate": "Lecture",
+    "ackRate": "Confirmation",
+    "readOf": "{read} sur {total}",
+    "notAcked": "N'ont pas encore confirmé ({n})",
+    "notRead": "N'ont pas encore lu ({n})",
+    "allAcked": "Tous les destinataires ont confirmé la lecture.",
+    "allReadDone": "Tous les destinataires ont lu l'annonce.",
+    "reactions": "Réactions",
+    "noReactions": "Aucune réaction pour l'instant",
+    "edit": "Modifier",
+    "pin": "Épingler",
+    "unpin": "Désépingler",
+    "archive": "Archiver",
+    "archiveTitle": "Archiver cette annonce ?",
+    "archiveBody": "Elle disparaîtra du fil de tous les destinataires. Les statistiques restent consultables.",
+    "archived": "Annonce archivée",
+    "pinnedToast": "Annonce épinglée en haut du fil",
+    "unpinnedToast": "Annonce désépinglée",
+    "notLive": "Cette annonce n'est pas visible dans le fil ({status})."
+  },
+  "compose": {
+    "titleNew": "Nouvelle annonce",
+    "titleEdit": "Modifier l'annonce",
+    "subtitle": "Rédigez, ciblez et publiez en quelques secondes.",
+    "steps": {
+      "content": "Contenu",
+      "audience": "Audience",
+      "publish": "Publication"
+    },
+    "fields": {
+      "title": "Titre",
+      "body": "Message",
+      "bodyHint": "Markdown accepté : **gras**, *italique*, listes « - », liens [texte](url).",
+      "category": "Catégorie",
+      "priority": "Priorité",
+      "pinned": "Épingler en haut du fil",
+      "pinnedHint": "Reste visible dans « À la une ».",
+      "requireAck": "Demander une confirmation de lecture",
+      "requireAckHint": "Bouton « J'ai lu et compris » et suivi des confirmations.",
+      "event": "C'est un événement",
+      "eventHint": "Date, horaires et lieu, avec ajout au calendrier.",
+      "eventDate": "Date",
+      "eventStart": "Début",
+      "eventEnd": "Fin",
+      "eventLocation": "Lieu",
+      "expiry": "Date d'expiration",
+      "expiryHint": "L'annonce quitte le fil après cette date.",
+      "expiresDate": "Date",
+      "expiresTime": "Heure"
+    },
+    "audience": {
+      "sites": "Sites",
+      "allGroup": "Tout le groupe",
+      "roles": "Profils",
+      "allRoles": "Tous les profils",
+      "departments": "Services (facultatif)",
+      "departmentsHint": "Limiter aux collaborateurs de ces services.",
+      "recipients": "{n, plural, =0 {Aucun destinataire} one {# destinataire} other {# destinataires}}",
+      "recipientsHint": "Calculé en direct : comptes actifs correspondant aux sites, profils et services.",
+      "seeList": "Voir la liste",
+      "listTitle": "Destinataires",
+      "scopeHint": "Vous pouvez cibler les sites de votre périmètre de publication."
+    },
+    "publish": {
+      "mode": "Quand publier ?",
+      "now": "Maintenant",
+      "schedule": "Programmer",
+      "draft": "Brouillon",
+      "update": "Mettre à jour",
+      "scheduleDate": "Date",
+      "scheduleTime": "Heure",
+      "scheduleHint": "Selon l'horloge de démonstration (actuellement {now}).",
+      "updateHint": "L'annonce est déjà publiée : les modifications sont visibles immédiatement, sans nouvelle notification.",
+      "draftHint": "Enregistrée sans être diffusée ; vous pourrez la publier plus tard.",
+      "nowHint": "Chaque destinataire reçoit une notification immédiatement."
+    },
+    "preview": "Aperçu",
+    "previewEmptyTitle": "Titre de votre annonce",
+    "previewEmptyBody": "Le message apparaîtra ici…",
+    "submit": {
+      "now": "Publier maintenant",
+      "schedule": "Programmer",
+      "draft": "Enregistrer le brouillon",
+      "update": "Enregistrer les modifications"
+    },
+    "toast": {
+      "published": "Annonce publiée · {n, plural, =0 {aucun destinataire} one {# destinataire notifié} other {# destinataires notifiés}}",
+      "scheduled": "Annonce programmée pour le {date}",
+      "draft": "Brouillon enregistré",
+      "updated": "Annonce mise à jour",
+      "forbidden": "Action refusée : hors de votre périmètre."
+    },
+    "errors": {
+      "title": "Le titre en français est obligatoire.",
+      "body": "Le message en français est obligatoire.",
+      "sites": "Choisissez au moins un site.",
+      "roles": "Choisissez au moins un profil.",
+      "scope": "Cette audience dépasse votre périmètre de publication.",
+      "event": "Indiquez la date et le lieu de l'événement.",
+      "eventTime": "L'heure de fin doit suivre l'heure de début.",
+      "schedule": "Choisissez une date et une heure futures.",
+      "expiry": "La date d'expiration doit être dans le futur."
+    }
+  },
+  "sim": {
+    "title": "Simulateur de notifications",
+    "subtitle": "Déclenchez des notifications réelles pour montrer les alertes en direct.",
+    "target": {
+      "title": "Destinataires",
+      "user": "Un compte",
+      "role": "Un profil",
+      "site": "Un site",
+      "all": "Tout le monde",
+      "account": "Compte de test",
+      "roleLabel": "Profil",
+      "siteLabel": "Site",
+      "count": "{n, plural, =0 {Aucun destinataire} one {# destinataire} other {# destinataires}}"
+    },
+    "template": {
+      "title": "Modèle",
+      "custom": "Personnalisé",
+      "customHint": "Texte libre en trois langues"
+    },
+    "templates": {
+      "leaveSubmitted": "Demande de congé soumise",
+      "leaveApproved": "Congé approuvé",
+      "slotReminder": "Rappel de séance",
+      "lowFill": "Session peu remplie",
+      "certificateIssued": "Attestation délivrée",
+      "payrollValidated": "Étape de paie",
+      "b2bRequest": "Demande B2B",
+      "kpiAlert": "Alerte indicateurs",
+      "custom": "Personnalisé"
+    },
+    "custom": {
+      "title": "Titre",
+      "body": "Message",
+      "link": "Lien (facultatif)",
+      "severity": "Gravité"
+    },
+    "delay": {
+      "title": "Délai",
+      "now": "Immédiat",
+      "s10": "+10 s",
+      "s30": "+30 s"
+    },
+    "send": "Envoyer",
+    "sent": "Notification envoyée · {n, plural, =0 {aucun destinataire} one {# destinataire} other {# destinataires}}",
+    "queued": "Envoi programmé dans {s} s",
+    "noRecipients": "Aucun compte actif ne correspond à cette cible.",
+    "customRequired": "Le titre en français est obligatoire.",
+    "quick": {
+      "title": "Annonce rapide",
+      "description": "Publie immédiatement une annonce dans le fil, avec notification à toute l'audience.",
+      "titleField": "Titre",
+      "bodyField": "Message",
+      "category": "Catégorie",
+      "sites": "Audience",
+      "pinned": "Épingler",
+      "send": "Publier l'annonce",
+      "done": "Annonce publiée",
+      "open": "Voir"
+    },
+    "scenario": {
+      "title": "Rejouer le scénario de démo",
+      "description": "Une séquence d'environ 60 secondes de notifications en direct sur votre compte.",
+      "run": "Lancer le scénario",
+      "running": "Scénario en cours…",
+      "restart": "Relancer",
+      "started": "Scénario lancé : gardez cet onglet ouvert.",
+      "done": "Scénario terminé",
+      "steps": {
+        "announce": "Annonce de bienvenue",
+        "leave": "Congé approuvé",
+        "slot": "Rappel de séance",
+        "certificate": "Attestation délivrée",
+        "kpi": "Alerte indicateurs",
+        "urgent": "Annonce urgente Hammamet"
+      }
+    },
+    "help": {
+      "title": "Commandes console",
+      "description": "Ouvrez la console du navigateur (F12) et utilisez l'objet window.hlvDemo :",
+      "notify": "Notifier un compte, un profil, un site ou tout le monde",
+      "announce": "Publier une annonce",
+      "scenario": "Lancer le scénario de 60 s",
+      "tip": "Astuce : ouvrez un second onglet connecté avec un autre compte pour voir les alertes apparaître en direct."
+    }
+  }
+}

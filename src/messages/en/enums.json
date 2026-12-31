@@ -1,0 +1,140 @@
+{
+  "role": {
+    "group_admin": "Group administrator",
+    "executive": "Executive management",
+    "site_manager": "Site manager",
+    "hr_manager": "HR manager",
+    "training_manager": "Training manager",
+    "finance_manager": "Finance manager",
+    "employee": "Employee",
+    "trainer": "Trainer",
+    "learner": "Learner",
+    "company_contact": "Company contact"
+  },
+  "family": {
+    "direction": "Management",
+    "admin": "Administration",
+    "sites": "Sites",
+    "hr_training": "HR & Training",
+    "finance": "Finance",
+    "trainers": "Trainers",
+    "employees": "Employees",
+    "learners": "Learners",
+    "clients": "B2B clients"
+  },
+  "domain": { "org": "Organisation", "hr": "HR", "training": "Training", "finance": "Finance", "reporting": "Steering" },
+  "siteStatus": { "active": "Active", "inactive": "Inactive" },
+  "activity": {
+    "formation_pro": "Vocational training",
+    "formation_initiale": "Initial education",
+    "b2b": "Corporate (B2B)",
+    "restauration": "Restaurant",
+    "evenementiel": "Events"
+  },
+  "departmentKind": {
+    "direction": "Management",
+    "rh": "Human resources",
+    "formation": "Training",
+    "administration": "Administration",
+    "restauration": "Restaurant",
+    "evenementiel": "Events",
+    "technique": "Technical",
+    "pedagogie": "Initial education",
+    "autre": "Other"
+  },
+  "contractType": { "cdi": "Permanent", "cdd": "Fixed-term", "sivp": "SIVP", "karama": "Karama", "stage": "Internship", "freelance": "Freelance" },
+  "employeeStatus": { "active": "Active", "on_leave": "On leave", "suspended": "Suspended", "left": "Left" },
+  "gender": { "f": "Female", "m": "Male" },
+  "anomaly": {
+    "missing_in": "Missing clock-in",
+    "missing_out": "Missing clock-out",
+    "late": "Late",
+    "early_leave": "Early leave",
+    "overtime": "Overtime",
+    "unexpected_presence": "Unexpected presence",
+    "absent_unjustified": "Unjustified absence"
+  },
+  "timeStatus": { "ok": "Compliant", "anomaly": "Anomaly", "corrected": "Corrected", "justified": "Justified" },
+  "timeSource": { "badge": "Badge", "manual": "Manual entry", "import": "Import" },
+  "leaveStatus": {
+    "draft": "Draft",
+    "submitted": "Submitted",
+    "manager_approved": "Site approved",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "cancelled": "Cancelled"
+  },
+  "payrollStatus": {
+    "open": "Open",
+    "site_checked": "Site checked",
+    "hr_validated": "HR validated",
+    "sent_to_payroll": "Sent to payroll",
+    "archived": "Archived"
+  },
+  "payrollLineStatus": { "draft": "Draft", "checked": "Checked", "validated": "Validated" },
+  "approvalDecision": { "pending": "Pending", "approved": "Approved", "rejected": "Rejected" },
+  "correctionStatus": { "pending": "Pending", "approved": "Approved", "rejected": "Rejected" },
+  "modality": { "presentiel": "In person", "distanciel": "Remote", "hybride": "Blended" },
+  "courseStatus": { "draft": "Draft", "published": "Published", "archived": "Archived" },
+  "level": { "debutant": "Beginner", "intermediaire": "Intermediate", "avance": "Advanced" },
+  "courseActivity": { "formation_pro": "Vocational", "formation_initiale": "Initial education", "b2b": "B2B" },
+  "lessonType": {
+    "video": "Video",
+    "pdf": "PDF document",
+    "article": "Article",
+    "quiz": "Quiz",
+    "assignment": "Assignment",
+    "live": "Virtual class",
+    "in_person": "In person"
+  },
+  "sessionStatus": {
+    "draft": "Draft",
+    "planned": "Planned",
+    "open": "Enrolment open",
+    "full": "Full",
+    "ongoing": "Ongoing",
+    "completed": "Completed",
+    "closed": "Closed",
+    "cancelled": "Cancelled"
+  },
+  "slotStatus": { "scheduled": "Scheduled", "in_progress": "In progress", "done": "Done", "cancelled": "Cancelled" },
+  "enrollmentStatus": {
+    "pending": "Pending",
+    "validated": "Validated",
+    "waitlisted": "Waitlisted",
+    "cancelled": "Cancelled",
+    "in_progress": "In progress",
+    "completed": "Passed",
+    "failed": "Not passed",
+    "no_show": "No-show"
+  },
+  "enrollmentSource": { "online": "Online", "admin": "Admin", "b2b": "Company", "import": "Import" },
+  "attendanceStatus": { "present": "Present", "late": "Late", "absent": "Absent", "excused": "Excused" },
+  "attendanceMethod": { "manual": "Roll call", "qr": "QR code", "code": "Code" },
+  "certificateStatus": { "issued": "Issued", "revoked": "Revoked" },
+  "b2bStatus": {
+    "new": "New",
+    "qualifying": "Qualifying",
+    "proposal_sent": "Proposal sent",
+    "accepted": "Accepted",
+    "scheduled": "Scheduled",
+    "in_delivery": "In delivery",
+    "delivered": "Delivered",
+    "closed": "Closed",
+    "lost": "Lost"
+  },
+  "b2bLocation": { "on_site_hlv": "On our premises", "client_premises": "At client premises", "online": "Online" },
+  "learnerKind": { "individual": "Individual", "b2b": "Corporate", "initial": "Initial education" },
+  "trainerType": { "internal": "Internal", "external": "External" },
+  "roomKind": {
+    "classroom": "Classroom",
+    "kitchen": "Kitchen",
+    "restaurant": "Training restaurant",
+    "lab": "Lab",
+    "meeting": "Meeting room",
+    "virtual": "Virtual classroom"
+  },
+  "severity": { "info": "Info", "warning": "Warning", "critical": "Critical" },
+  "kpiUnit": { "count": "Count", "pct": "%", "hours": "Hours", "tnd": "TND", "days": "Days", "score": "Score" },
+  "frequency": { "realtime": "Real time", "daily": "Daily", "monthly": "Monthly" }
+}

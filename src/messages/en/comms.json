@@ -1,0 +1,29 @@
+{
+  "notif": {
+    "announcementTitle": "New announcement · {author}",
+    "announcementUrgentTitle": "Urgent announcement · {author}",
+    "announcementBody": "{title}",
+    "slotReminderTitle": "Session at {time} — attendance to record",
+    "slotReminderBody": "{course} · {room}",
+    "leaveStaleTitle": "Leave request pending for more than 48 h",
+    "leaveStaleBody": "{employee} · {from} to {to}",
+    "customTitle": "{text}",
+    "customBody": "{text}"
+  },
+  "center": {
+    "open": "Open",
+    "newCount": "{n, plural, one {# new notification} other {# new notifications}}"
+  },
+  "system": {
+    "title": "System notifications",
+    "description": "Get a browser or phone alert even when the app is in the background.",
+    "enabled": "Enabled on this device",
+    "denied": "Permission denied by the browser. Change the site settings to allow it.",
+    "unsupported": "This browser does not support system notifications.",
+    "enable": "Enable",
+    "disable": "Disable",
+    "test": "Send a test notification",
+    "testTitle": "Notifications enabled",
+    "testBody": "You will receive HLV alerts on this device."
+  }
+}

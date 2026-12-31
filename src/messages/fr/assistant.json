@@ -1,0 +1,152 @@
+{
+  "title": "Assistant d'analyse",
+  "subtitle": "Posez une question sur vos données : réponses sourcées, sur votre périmètre uniquement.",
+  "disclaimer": "Assistant d'analyse — aucune décision automatique. Les données ne quittent pas l'application.",
+  "footer": "Données au {date} — périmètre : {scope}",
+  "inputPlaceholder": "Posez une question… (français, English, عربي)",
+  "inputLabel": "Votre question",
+  "send": "Envoyer",
+  "suggestions": "Suggestions",
+  "you": "Vous",
+  "assistantName": "Assistant HLV",
+  "welcome": "Bonjour {name}. J'analyse les données de votre périmètre pour {month} : synthèse, écarts, risques, qualité des données. Chaque constat cite sa source.",
+  "newChat": "Nouvelle conversation",
+  "readOnly": "Lecture seule : l'assistant ne modifie aucune donnée.",
+  "noScope": "Votre compte n'a accès à aucun site pour l'assistant.",
+  "sourcesTitle": "Sources",
+  "intentDetected": "Intention : {intent}",
+  "prompts": {
+    "synthese": "Synthèse du mois",
+    "ecarts": "Quels écarts par rapport aux objectifs ?",
+    "risques_formation": "Sessions à risque",
+    "rh_anomalies": "Anomalies de pointage",
+    "comparaison_sites": "Comparer Hammamet et Sousse",
+    "qualite_donnees": "Qualité des données"
+  },
+  "intents": {
+    "synthese": "Synthèse",
+    "ecarts": "Écarts",
+    "risques_formation": "Risques formation",
+    "rh_anomalies": "Points RH à vérifier",
+    "comparaison_sites": "Comparaison des sites",
+    "qualite_donnees": "Qualité des données",
+    "unknown": "Aide"
+  },
+  "confidence": {
+    "high": "Confiance élevée",
+    "medium": "Confiance moyenne",
+    "low": "À vérifier — données incomplètes"
+  },
+  "domain": {
+    "training": "Formation",
+    "hr": "RH",
+    "steering": "Pilotage",
+    "data": "Qualité des données"
+  },
+  "actions": {
+    "open": "Ouvrir",
+    "markSeen": "Marquer comme vu",
+    "seen": "Vu",
+    "note": "Créer une note",
+    "noteTitle": "Note personnelle",
+    "noteHint": "Visible uniquement par vous, sur cet appareil. Elle ne modifie aucune donnée.",
+    "notePlaceholder": "Ce que vous comptez vérifier…",
+    "saveNote": "Enregistrer la note",
+    "noteSaved": "Note enregistrée",
+    "showSeen": "Afficher les points vus ({n})"
+  },
+  "synthesis": {
+    "title": "Synthèse mensuelle",
+    "subtitle": "Générée par l'assistant à partir des données de votre périmètre",
+    "openAssistant": "Ouvrir l'assistant"
+  },
+  "insights": {
+    "lowFill": {
+      "title": "Remplissage faible : {code}",
+      "body": "{n, plural, =0 {Aucun inscrit} one {# inscrit} other {# inscrits}} pour {capacity} places ({pct}) — minimum requis : {min}. Démarrage le {date}."
+    },
+    "lowAttendance": {
+      "title": "Assiduité à surveiller : {name}",
+      "body": "Présence de {pct} sur {n, plural, one {# séance réalisée} other {# séances réalisées}} de {code} (seuil de l'attestation : {pctMin}). Point à vérifier avec l'apprenant."
+    },
+    "lowSatisfaction": {
+      "title": "Satisfaction basse : {code}",
+      "body": "Note moyenne de {score}/5 sur {n} réponses. Les commentaires des évaluations peuvent éclairer ce résultat."
+    },
+    "conflicts": {
+      "title": "{n, plural, one {# conflit de planning non résolu} other {# conflits de planning non résolus}}",
+      "body": "Formateur : {trainer} · Salle : {room} · Indisponibilité : {unavailability} · Capacité de salle : {capacity} · Autres : {other}."
+    },
+    "trainerOverload": {
+      "title": "Charge élevée : {name}",
+      "body": "{hours} planifiées la semaine du {date}, pour un maximum déclaré de {hoursMax}."
+    },
+    "fillVsTarget": {
+      "title": "Remplissage sous l'objectif : {site}",
+      "body": "Taux de remplissage de {pct} pour un objectif de {pctTarget} ({n} places occupées sur {capacity})."
+    },
+    "quizHardQuestion": {
+      "title": "Question difficile dans un quiz : {code}",
+      "body": "La question n° {n} n'est réussie que dans {pct} des {attempts} tentatives. Sa formulation ou la leçon associée méritent peut-être une relecture."
+    },
+    "absenceSpike": {
+      "title": "Hausse de l'absence : {site}",
+      "titleDept": "Hausse de l'absence : {site} · {dept}",
+      "body": "Taux d'absence de {pct} sur la période, contre {pctMean} en moyenne sur {n, plural, one {le mois précédent} other {les # mois précédents}}. Point à vérifier : congés groupés, saisies ou imports incomplets."
+    },
+    "openAnomalies": {
+      "title": "Anomalies ouvertes avant clôture : {site}",
+      "body": "{n, plural, one {# anomalie de pointage reste ouverte} other {# anomalies de pointage restent ouvertes}} pour {month}, à {days, plural, =0 {moins d'un jour} one {# jour} other {# jours}} de la fin du mois."
+    },
+    "consecutiveUnjustified": {
+      "title": "Point à vérifier : {name}",
+      "body": "{n} jours consécutifs sans pointage ni justificatif (du {dateFrom} au {dateTo}). Un justificatif ou une correction de pointage manque peut-être."
+    },
+    "contractEnding": {
+      "title": "Fin de CDD à anticiper : {name}",
+      "body": "Le contrat se termine le {date} (dans {days, plural, =0 {moins d'un jour} one {# jour} other {# jours}}) et aucune suite n'est encore enregistrée."
+    },
+    "missingImport": {
+      "title": "Import de pointage manquant : {site}",
+      "body": "{n, plural, one {# jour ouvré sans données de pointage} other {# jours ouvrés sans données de pointage}} (premier : {date}). Les indicateurs RH de ce site sont calculés sur les données disponibles (complétude : {pct})."
+    },
+    "duplicates": {
+      "title": "Doublon possible : {name}",
+      "body": "{n} fiches partagent les mêmes coordonnées. À vérifier avant toute fusion."
+    },
+    "costVariance": {
+      "trainerTitle": "Variation du coût des formateurs externes : {site}",
+      "payrollTitle": "Variation du coût de paie : {site}",
+      "body": "{dir, select, up {Hausse} other {Baisse}} de {pct} par rapport à la période précédente ({amount} contre {amountPrev}). Coût indicatif, non comptable."
+    }
+  },
+  "sources": {
+    "session": "Session {code}",
+    "sessions": "Liste des sessions",
+    "learner": "Apprenant · {name}",
+    "trainer": "Formateur · {name}",
+    "employee": "Collaborateur · {name}",
+    "conflicts": "Conflits de planning",
+    "planning": "Planning",
+    "timeList": "Pointage",
+    "timeDay": "Pointage du {date}",
+    "timeImport": "Imports de pointage",
+    "siteDashboard": "Tableau de bord · {site}",
+    "payroll": "Variables de paie",
+    "course": "Formation {code}"
+  },
+  "answer": {
+    "fallback": "Je n'ai pas reconnu la question. Je peux répondre sur : la synthèse du mois, les écarts aux objectifs, les sessions à risque, les anomalies de pointage, la comparaison des sites et la qualité des données. Essayez une suggestion.",
+    "nothing": "Aucun point notable détecté sur votre périmètre pour cette période.",
+    "gapsIntro": "{n, plural, one {# écart détecté} other {# écarts détectés}} pour {month}, du plus urgent au moins urgent :",
+    "synthesisInsights": "Principaux points d'attention ({n}) :",
+    "summaryHr": "{month} — effectif actif : {n}, taux d'absence : {pct} (complétude des données : {pctComplete}).",
+    "summaryTraining": "{month} — {n, plural, =0 {aucune session réalisée} one {# session réalisée} other {# sessions réalisées}}, remplissage : {pctFill}, assiduité : {pctAttendance}.",
+    "compareSingle": "Votre périmètre ne couvre qu'un site : la comparaison n'est pas disponible.",
+    "compareSite": "{site} — remplissage : {pctFill}, assiduité : {pctAttendance}, absence : {pctAbsence}.",
+    "qualitySite": "{site} — complétude du pointage : {pct}, {n, plural, =0 {aucun jour manquant} one {# jour manquant} other {# jours manquants}}.",
+    "qualityIntro": "{n, plural, one {# point de qualité des données} other {# points de qualité des données}} :",
+    "hrIntro": "{n, plural, one {# point RH à vérifier} other {# points RH à vérifier}} :",
+    "trainingIntro": "{n, plural, one {# risque formation identifié} other {# risques formation identifiés}} :"
+  }
+}

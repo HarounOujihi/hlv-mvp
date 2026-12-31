@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#124f51"/>
+      <stop offset="0.55" stop-color="#0f7b7b"/>
+      <stop offset="1" stop-color="#062628"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.12" cy="0.05" r="0.7">
+      <stop offset="0" stop-color="#36b6b1" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#36b6b1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.95" cy="0.1" r="0.55">
+      <stop offset="0" stop-color="#f8794f" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f8794f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#grid)"/>
+  <rect width="1280" height="720" fill="url(#glowA)"/>
+  <rect width="1280" height="720" fill="url(#glowB)"/>
+
+  <!-- decorative arcs -->
+  <g fill="none" stroke="#a8e8e3" stroke-opacity="0.18">
+    <circle cx="1080" cy="600" r="220" stroke-width="2"/>
+    <circle cx="1080" cy="600" r="300" stroke-width="1.5"/>
+    <circle cx="1080" cy="600" r="380" stroke-width="1"/>
+  </g>
+
+  <!-- cloche (hospitality motif) -->
+  <g transform="translate(120 470)" fill="#ffffff" fill-opacity="0.12">
+    <path d="M0 90h260a10 10 0 0 1 0 20H0a10 10 0 0 1 0-20z"/>
+    <path d="M20 86a110 110 0 0 1 220 0z"/>
+    <circle cx="130" cy="-34" r="14"/>
+  </g>
+
+  <!-- play button -->
+  <g transform="translate(640 360)">
+    <circle r="96" fill="#ffffff" fill-opacity="0.12"/>
+    <circle r="72" fill="#ffffff"/>
+    <path d="M-20 -34 L38 0 L-20 34 Z" fill="#0f7b7b"/>
+  </g>
+
+  <!-- wordmark -->
+  <g transform="translate(72 96)">
+    <rect width="64" height="64" rx="18" fill="#ef5b2e"/>
+    <text x="32" y="43" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="800" fill="#ffffff" text-anchor="middle">H</text>
+    <text x="84" y="44" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700" fill="#ffffff" letter-spacing="1">HLV</text>
+  </g>
+
+  <!-- progress bar motif -->
+  <g transform="translate(72 640)">
+    <rect width="1136" height="8" rx="4" fill="#ffffff" fill-opacity="0.18"/>
+    <rect width="420" height="8" rx="4" fill="#f8794f"/>
+    <circle cx="420" cy="4" r="11" fill="#ffffff"/>
+  </g>
+</svg>

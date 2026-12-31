@@ -1,0 +1,29 @@
+{
+  "notif": {
+    "announcementTitle": "Nouvelle annonce · {author}",
+    "announcementUrgentTitle": "Annonce urgente · {author}",
+    "announcementBody": "{title}",
+    "slotReminderTitle": "Séance à {time} — présence à saisir",
+    "slotReminderBody": "{course} · {room}",
+    "leaveStaleTitle": "Demande de congé en attente depuis plus de 48 h",
+    "leaveStaleBody": "{employee} · du {from} au {to}",
+    "customTitle": "{text}",
+    "customBody": "{text}"
+  },
+  "center": {
+    "open": "Ouvrir",
+    "newCount": "{n, plural, one {# nouvelle notification} other {# nouvelles notifications}}"
+  },
+  "system": {
+    "title": "Notifications du système",
+    "description": "Recevoir une alerte du navigateur ou du téléphone même quand l'application est en arrière-plan.",
+    "enabled": "Activées sur cet appareil",
+    "denied": "Autorisation refusée par le navigateur. Modifiez les réglages du site pour l'autoriser.",
+    "unsupported": "Ce navigateur ne prend pas en charge les notifications système.",
+    "enable": "Activer",
+    "disable": "Désactiver",
+    "test": "Envoyer une notification de test",
+    "testTitle": "Notifications activées",
+    "testBody": "Vous recevrez les alertes HLV sur cet appareil."
+  }
+}
