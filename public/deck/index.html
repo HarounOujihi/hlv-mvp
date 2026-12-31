@@ -173,6 +173,16 @@
   #hud button, #hud a { height: 38px; min-width: 38px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); background: rgba(6,38,40,.55); color: #fff; backdrop-filter: blur(10px); font: inherit; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
   #hud button:hover, #hud a:hover { background: rgba(15,123,123,.8); }
   #hint { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20; font: 500 14px Inter, sans-serif; color: rgba(255,255,255,.6); transition: opacity 1s; pointer-events: none; }
+  #rotate { display: none; }
+  @media (max-width: 700px) and (orientation: portrait) {
+    #hint { display: none; }
+    #hud { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); }
+    #hud button, #hud a { height: 44px; min-width: 44px; }
+    #rotate { display: flex; position: fixed; top: calc(22px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 20; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: rgba(6,38,40,.7); border: 1px solid rgba(255,255,255,.18); color: #fff; font: 600 14px Inter, sans-serif; backdrop-filter: blur(10px); white-space: nowrap; }
+    #rotate svg { animation: tip 2.4s ease-in-out infinite; }
+    @keyframes tip { 0%, 30% { transform: rotate(0); } 55%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+  }
+  body.print #rotate { display: none !important; }
   .footer { position: absolute; left: 110px; right: 110px; bottom: 38px; display: flex; justify-content: space-between; font-size: 17px; font-weight: 600; color: var(--ink-300); }
   .bg-dark .footer { color: rgba(255,255,255,.4); }
 
@@ -687,6 +697,7 @@
   <a href="/deck/hlv-presentation.pdf" download>PDF ⬇</a>
 </div>
 <div id="hint">← → espace · glisser sur mobile · F plein écran</div>
+<div id="rotate" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Tournez le téléphone · glissez pour avancer</div>
 
 <script>
 (() => {
