@@ -169,7 +169,7 @@
 
   /* ───────── Chrome: progress, counter, nav ───────── */
   #progress { position: fixed; left: 0; top: 0; height: 4px; background: linear-gradient(90deg, var(--brand-400), var(--accent-400)); z-index: 20; transition: width .5s var(--ease); }
-  #hud { position: fixed; right: 22px; bottom: 18px; z-index: 20; display: flex; gap: 10px; align-items: center; font: 600 14px Inter, sans-serif; color: rgba(255,255,255,.75); }
+  #hud { position: fixed; right: 22px; bottom: 18px; z-index: 20; display: flex; gap: 10px; align-items: center; white-space: nowrap; font: 600 14px Inter, sans-serif; color: rgba(255,255,255,.75); }
   #hud button, #hud a { height: 38px; min-width: 38px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); background: rgba(6,38,40,.55); color: #fff; backdrop-filter: blur(10px); font: inherit; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
   #hud button:hover, #hud a:hover { background: rgba(15,123,123,.8); }
   #hint { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 20; font: 500 14px Inter, sans-serif; color: rgba(255,255,255,.6); transition: opacity 1s; pointer-events: none; }
@@ -592,7 +592,7 @@
       <div data-a="up" style="--d:550;position:absolute;left:560px;top:110px;z-index:2"><div class="dev float"><div class="browser" style="--w:820px"><div class="bar"><i></i><i></i><i></i><div class="url">/news</div></div><img src="/deck/shots/news-d.jpg" alt="Fil d'actualité" /><div class="glare"></div></div></div></div>
       <div data-a="left" style="--d:800;position:absolute;right:0;top:-20px"><div class="dev tilt-r float delay"><div class="phone" style="--w:290px"><div class="screen"><img src="/deck/shots/toast-m.jpg" alt="Notification en direct" /><div class="glare"></div></div></div></div></div>
       <div class="tag brand" data-a="pop" style="--d:1050;left:20px;top:520px"><span class="pin">1</span>Rédiger &amp; cibler l'audience</div>
-      <div class="tag info" data-a="pop" style="--d:1200;left:900px;top:-20px;z-index:6"><span class="pin">2</span>Fil d'actualité</div>
+      <div class="tag info" data-a="pop" style="--d:1200;left:600px;top:560px;z-index:6"><span class="pin">2</span>Fil d'actualité ciblé</div>
       <div class="tag ok" data-a="pop" style="--d:1350;right:20px;top:640px;z-index:6"><span class="pin">3</span>Notification instantanée</div>
     </div>
   </div>
